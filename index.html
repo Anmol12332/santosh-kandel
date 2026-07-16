@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santosh Kandel | AI Automation & Python Developer Portfolio</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Santosh Kandel, an AI Automation Engineer, Python Developer, and Modern Web Specialist based in Bardiya, Nepal. Developing next-gen AI chatbot and workflow automation solutions.">
+    <meta name="keywords" content="Santosh Kandel, AI Automation, Python Developer, Web Development, Nepal, Bardiya, Chatbots, Automation">
+    <meta name="author" content="Santosh Kandel">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Santosh Kandel | AI Automation & Python Developer">
+    <meta property="og:description" content="Explore portfolio, services, and self-learning journey of Santosh Kandel, specializing in Python and AI Automation.">
+    <meta property="og:image" content="./assets/avatar.jpg">
+    
+    <!-- FontAwesome & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+    
+    <!-- Inline script to prevent theme flash -->
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- --- HEADER / NAVIGATION --- -->
+    <header id="header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <span>Santosh</span>Kandel
+            </a>
+            
+            <nav class="nav-links" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#journey" class="nav-link">Journey</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <div class="hamburger" id="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-tag">Welcome to my space</span>
+                    <h1 class="hero-title">
+                        Hi, I'm Santosh Kandel<br>
+                        <span class="typewriter-container">
+                            <span class="typewriter-text" id="typewriter"></span>
+                        </span>
+                    </h1>
+                    <p class="hero-desc">
+                        An innovative technology enthusiast from Nepal. Specializing in building custom AI automations, Python scripting solutions, and high-performance modern web pages.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Hire Me <i class="fa-solid fa-paper-plane"></i></a>
+                        <a href="#projects" class="btn btn-secondary">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-inner">
+                            <img src="./assets/avatar.jpg" alt="Santosh Kandel Avatar">
+                        </div>
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="floating-badge badge-1">
+                        <i class="fa-brands fa-python"></i>
+                        <span>Python Dev</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-down" id="scroll-to-about">
+            <span>Scroll Down</span>
+            <div class="mouse-icon">
+                <div class="mouse-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- ABOUT ME SECTION --- -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <p class="section-subtitle">A brief overview of my profile, background, education, and skills growth.</p>
+            
+            <div class="about-grid">
+                <div class="about-info">
+                    <h3>Empowering Businesses via Code & Automation</h3>
+                    <div class="about-text">
+                        <p>
+                            Hi, I'm Santosh Kandel. I am passionate about Artificial Intelligence, Python Programming, and automation technology. Based in Bardiya, Nepal, I focus on constructing smart applications that streamline routine operations and optimize business workflows.
+                        </p>
+                        <p>
+                            I am continuously learning and building projects in AI automation, web development, and digital solutions. My goal is to use technology to solve real-world problems and create useful tools that improve productivity.
+                        </p>
+                    </div>
+                    
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-val">Bardiya, Nepal</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-val">Santoshkandel232@gmail.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Age</span>
+                            <span class="detail-val">Open for Work</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Freelance</span>
+                            <span class="detail-val text-accent">Available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                </div>
+                
+                <div class="about-extra">
+                    <!-- Education Card -->
+                    <div class="glass-card info-card">
+                        <div class="info-card-header">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <h4>Education</h4>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-title">+2 Higher Secondary Education</div>
+                            <div class="edu-meta">Completed | Board of Nepal</div>
+                            <div class="edu-desc">Laid strong foundations in mathematics, logical reasoning, and basic computing fields.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Self-Learning Card -->
+                    <div class="glass-card info-card">
+                        <div class="info-card-header">
+                            <i class="fa-solid fa-book-open"></i>
+                            <h4>Active Self-Learning</h4>
+                        </div>
+                        <p class="edu-desc" style="margin-bottom: 0.8rem;">
+                            Proactively mastering modern tech frameworks and development workflows:
+                        </p>
+                        <div class="learn-list">
+                            <span class="learn-tag">AI Automation</span>
+                            <span class="learn-tag">Python Programming</span>
+                            <span class="learn-tag">Web Development</span>
+                            <span class="learn-tag">API Integration</span>
+                            <span class="learn-tag">Workflow Automation</span>
+                            <span class="learn-tag">AI Content Creation</span>
+                            <span class="learn-tag">Problem Solving</span>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card -->
+                    <div class="glass-card info-card">
+                        <div class="info-card-header">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <h4>Experience</h4>
+                        </div>
+                        <div class="edu-item" style="border-left-color: var(--accent-teal);">
+                            <div class="edu-title">Independent Developer & Automation Builder</div>
+                            <div class="edu-meta">Freelance / Project-Based | 2025 - Present</div>
+                            <ul class="edu-desc" style="list-style: disc; padding-left: 1.2rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                                <li>Building personal websites and portfolio projects.</li>
+                                <li>Experimenting with AI-powered tools and automation workflows.</li>
+                                <li>Learning how to create practical solutions using modern technology.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- JOURNEY / TIMELINE SECTION --- -->
+    <section id="journey" class="section">
+        <div class="container">
+            <h2 class="section-title">Learning <span>Journey</span></h2>
+            <p class="section-subtitle">A chronological look at my growth, skill acquisition, and project builds in the tech landscape.</p>
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Item 1: Academic Foundation -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <span class="timeline-date">Before 2026</span>
+                        <h3 class="timeline-title">Academic Foundations</h3>
+                        <p class="timeline-desc">
+                            Completed +2 Higher Secondary level education in Nepal, developing logical reasoning and strong foundational math skills.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: Code & Automation Start -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3 class="timeline-title">Python & AI Automation Kickstart</h3>
+                        <p class="timeline-desc">
+                            Began intensive self-learning journey in Python programming and AI automation systems, mastering scripts, variables, and logic.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: First Projects -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3 class="timeline-title">Built First AI Projects</h3>
+                        <p class="timeline-desc">
+                            Successfully constructed initial AI automation scripts, integrating APIs and creating practical helpers.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4: Web Journey -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3 class="timeline-title">Started Web Development</h3>
+                        <p class="timeline-desc">
+                            Initiated modern web development studies, mastering HTML, Vanilla CSS, and JavaScript interactions to design premium portals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- SERVICES SECTION --- -->
+    <section id="services" class="section bg-secondary">
+        <div class="container">
+            <h2 class="section-title">My <span>Services</span></h2>
+            <p class="section-subtitle">Specialized technical offerings tailored to optimize workflows, build intelligence, and deploy web presence.</p>
+            
+            <div class="services-grid">
+                <!-- Service 1: AI Automation -->
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="service-title">AI Automation</h3>
+                    <p class="service-desc">
+                        Designing custom multi-agent structures, OpenAI/Gemini API integrations, and workflow logic to automate routine business tasks.
+                    </p>
+                    <a href="#contact" class="service-link">Discuss Project <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Service 2: Python Development -->
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h3 class="service-title">Python Development</h3>
+                    <p class="service-desc">
+                        Building clean scripts, web scrapers, data parsers, and custom backend utilities to process files and manage databases.
+                    </p>
+                    <a href="#contact" class="service-link">Discuss Project <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Service 3: Modern Web Dev -->
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="service-title">Modern Web Dev</h3>
+                    <p class="service-desc">
+                        Developing responsive, visual, and lightweight websites with modern glassmorphism UI, transitions, and SEO optimization.
+                    </p>
+                    <a href="#contact" class="service-link">Discuss Project <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Service 4: Workflow Automation -->
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="service-title">Workflow Automation</h3>
+                    <p class="service-desc">
+                        Connecting disparate tools using Zapier, Make, or custom python webhooks to automate data syncs between applications.
+                    </p>
+                    <a href="#contact" class="service-link">Discuss Project <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Service 5: AI Chatbots -->
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="service-title">AI Chatbot Dev</h3>
+                    <p class="service-desc">
+                        Deploying customized conversational agents for customer support, lead capture, and interactive web chat widgets.
+                    </p>
+                    <a href="#contact" class="service-link">Discuss Project <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- PROJECTS SECTION --- -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <p class="section-subtitle">A showcase of projects covering Python backend scripts, AI automations, and modern web applications.</p>
+            
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ai">AI & Chatbots</button>
+                <button class="filter-btn" data-filter="python">Python Scripts</button>
+                <button class="filter-btn" data-filter="web">Web Pages</button>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Project 1: AI Chatbot -->
+                <div class="glass-card project-card" data-category="ai">
+                    <div class="project-img">
+                        <img src="./assets/project-chatbot.jpg" alt="AI Agent Chatbot Preview">
+                        <div class="project-overlay">
+                            <a href="#contact" class="project-link-icon" title="View Project Details"><i class="fa-solid fa-circle-info"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">AI & Chatbots</span>
+                        <h3 class="project-card-title">Cognitive Lead Chatbot</h3>
+                        <p class="project-desc">
+                            A smart, client-facing chatbot designed to answer complex product questions, qualify potential clients, and record leads.
+                        </p>
+                        <div class="project-tech">
+                            <span>OpenAI API</span>
+                            <span>LangChain</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Python Script -->
+                <div class="glass-card project-card" data-category="python">
+                    <div class="project-img">
+                        <img src="./assets/project-python.jpg" alt="Python Script Automation Preview">
+                        <div class="project-overlay">
+                            <a href="#contact" class="project-link-icon" title="View Project Details"><i class="fa-solid fa-circle-info"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Python Scripts</span>
+                        <h3 class="project-card-title">Automated Market Scraper</h3>
+                        <p class="project-desc">
+                            A script that monitors and extracts pricing metrics from e-commerce listings daily, generating visual reports.
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>BeautifulSoup</span>
+                            <span>Pandas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Web Page -->
+                <div class="glass-card project-card" data-category="web">
+                    <div class="project-img">
+                        <img src="./assets/project-web.jpg" alt="Web Development Dashboard Preview">
+                        <div class="project-overlay">
+                            <a href="#contact" class="project-link-icon" title="View Project Details"><i class="fa-solid fa-circle-info"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Web Pages</span>
+                        <h3 class="project-card-title">Glassmorphic Admin Board</h3>
+                        <p class="project-desc">
+                            A responsive, elegant client portal that provides dashboard visualization widgets, graphs, and settings overlays.
+                        </p>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>Vanilla CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CONTACT SECTION --- -->
+    <section id="contact" class="section bg-secondary">
+        <div class="container">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <p class="section-subtitle">Let's talk about your automation project, web page, or collaborations. Drop me a line below.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        Feel free to contact me via email, phone, or any of the social channels below. I will respond to your inquiry as soon as possible.
+                    </p>
+                    
+                    <div class="contact-details-list">
+                        <!-- Location -->
+                        <div class="glass-card contact-detail-card">
+                            <div class="contact-icon-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <h5>Address</h5>
+                                <p>Bardiya, Nepal</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="glass-card contact-detail-card" id="email-card" style="cursor: pointer;" title="Click to copy email">
+                            <div class="contact-icon-box">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <h5>Email Address</h5>
+                                <p id="email-text">Santoshkandel232@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone Numbers -->
+                        <div class="glass-card contact-detail-card">
+                            <div class="contact-icon-box">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <h5>Phone Contacts</h5>
+                                <p>+977 9805192390 (NP)</p>
+                                <p>+974 51856031 (QA)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-socials">
+                        <a href="https://facebook.com/santoshkandel" target="_blank" rel="noopener noreferrer" class="social-circle" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/santosh-kandel-63a6b1223/" target="_blank" rel="noopener noreferrer" class="social-circle" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form Card -->
+                <div class="glass-card contact-form">
+                    <form id="contactForm" autocomplete="off">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="form-name">Your Name</label>
+                                <input type="text" id="form-name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">Your Email</label>
+                                <input type="email" id="form-email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="form-subject">Subject</label>
+                            <input type="text" id="form-subject" class="form-control" placeholder="Project Inquiry" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="form-message">Message Details</label>
+                            <textarea id="form-message" class="form-control" rows="5" placeholder="Hi Santosh, I want to automate my workflow..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 0.5rem;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#home" class="footer-logo">
+                    <span>Santosh</span>Kandel
+                </a>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="footer-year">2026</span> Santosh Kandel. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="https://www.linkedin.com/in/santosh-kandel-63a6b1223/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://facebook.com/santoshkandel" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top-btn" title="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Script Import -->
+    <script src="./script.js"></script>
+</body>
+</html>
