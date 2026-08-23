@@ -14,210 +14,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // WebGL Camera and Core parameters that ScrollTrigger will interpolate
     const sceneState = {
-        camX: 0, camY: 0, camZ: 32,         // Start far back in darkness
+        camX: isMobile ? 0 : 3.2, 
+        camY: 0, 
+        camZ: 8.5,
         camRotX: 0, camRotY: 0,
-        coreX: 0, coreY: 0, coreZ: 0,
-        coreEnergy: 0.05,                   // Energy pulse scale
-        coreRotSpeed: 0.1,
-        nodesOpacity: 0.05,
-        archOpacity: 0.01
+        coreX: isMobile ? 0 : 3.2, coreY: 0, coreZ: 0,
+        coreEnergy: 1.0,                   
+        coreRotSpeed: 0.6,
+        nodesOpacity: 0.8,
+        archOpacity: 0.7
     };
 
-    // --- 1. SYSTEM BOOTING LOADER ---
-    initLoader(() => {
-        runCinematicIntro();
-    });
+    // --- 1. IMMEDIATE BOOT SYSTEM ---
+    document.body.classList.remove('cinematic-intro-active');
+    initScrollAnimations();
 
-    function initLoader(callback) {
-        const loader = document.getElementById('loader');
-        const progressBar = document.getElementById('loader-progress');
-        const percentText = document.getElementById('loader-percent');
-        const sysText = document.getElementById('loader-sys-text');
-        
-        if (!loader) {
-            callback();
-            return;
-        }
-
-        const bootMessages = [
-            "LINKING_CREATIVE_NODE...",
-            "ESTABLISHING_STORY_LAYERS...",
-            "COMPILING_ANAMORPHIC_LIGHTS...",
-            "LOADING_CHARACTER_RECORDS...",
-            "SYNCHRONIZING_IMAGINATION_CORE...",
-            "STUDIO_ONLINE"
-        ];
-
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.floor(Math.random() * 9) + 4;
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(interval);
-                
-                if (progressBar) progressBar.style.width = '100%';
-                if (percentText) percentText.textContent = '100%';
-                if (sysText) sysText.textContent = "CORE_ONLINE";
-                
-                setTimeout(() => {
-                    gsap.to(loader, {
-                        opacity: 0,
-                        duration: 0.8,
-                        ease: "power2.out",
-                        onComplete: () => {
-                            loader.style.display = 'none';
-                            callback();
-                        }
-                    });
-                }, 400);
-            } else {
-                if (progressBar) progressBar.style.width = progress + '%';
-                if (percentText) percentText.textContent = (progress < 10 ? '0' : '') + progress + '%';
-                
-                const msgIdx = Math.floor((progress / 100) * bootMessages.length);
-                if (sysText) sysText.textContent = bootMessages[Math.min(msgIdx, bootMessages.length - 1)];
-            }
-        }, 30);
-    }
-
-    // --- 2. CINEMATIC INTRO SEQUENCE ---
-    function runCinematicIntro() {
-        document.body.classList.add('cinematic-intro-active');
-        const overlay = document.getElementById('cinematic-overlay');
-        if (overlay) overlay.style.display = 'flex';
-
-        const introTl = gsap.timeline({
-            onComplete: () => {
-                // Fade out overlay
-                gsap.to('#cinematic-overlay', {
-                    opacity: 0,
-                    duration: 1.2,
-                    ease: "power2.out",
-                    onComplete: () => {
-                        if (overlay) overlay.style.display = 'none';
-                        document.body.classList.remove('cinematic-intro-active');
-                        initScrollAnimations();
-                    }
-                });
-                // Fade in header and homepage content
-                gsap.to('.cinematic-fade', {
-                    opacity: 1,
-                    y: 0,
-                    stagger: 0.15,
-                    duration: 1.2,
-                    ease: "power2.out"
-                });
-            }
+    // Defer heavy WebGL calculations to requestIdleCallback to keep initial load instant
+    if (window.requestIdleCallback) {
+        window.requestIdleCallback(() => {
+            initHero3D();
         });
-
-        if (isMobile) {
-            // Simplify for mobile screens to preserve performance
-            introTl.to(sceneState, {
-                coreEnergy: 1.0,
-                coreRotSpeed: 0.6,
-                nodesOpacity: 0.5,
-                archOpacity: 0.5,
-                camZ: 8.5,
-                duration: 2.0,
-                ease: "power3.inOut",
-                onStart: () => {
-                    updateIntroWord("SANTOSH KANDEL", "AI CONTENT CREATOR");
-                }
-            });
-            return;
-        }
-
-        // Full Advanced 3D camera journey on desktop
-        // Step 1: WRITING (Dolly to panel 1)
-        introTl.to(sceneState, {
-            camX: -2.8, camY: 1.3, camZ: 3.5,
-            coreEnergy: 0.25, coreRotSpeed: 0.3,
-            nodesOpacity: 0.1, archOpacity: 0.05,
-            duration: 2.5,
-            ease: "power2.inOut",
-            onStart: () => {
-                updateIntroWord("WRITING", "AI NARRATIVE SCRIPT // SYNCHRONIZING");
-            }
-        })
-        // Step 2: IMAGINATION (Pan to panel 4)
-        .to(sceneState, {
-            camX: 3.2, camY: 1.4, camZ: -4.5,
-            coreEnergy: 0.5, coreRotSpeed: 0.6,
-            nodesOpacity: 0.2, archOpacity: 0.1,
-            duration: 2.8,
-            ease: "power2.inOut",
-            onStart: () => {
-                updateIntroWord("IMAGINATION", "SURREAL VIRTUAL WORLDS // RENDERING");
-            }
-        })
-        // Step 3: GRID (Dolly out to reveal grid matrix)
-        .to(sceneState, {
-            camX: 0, camY: 0, camZ: 12.0,
-            coreEnergy: 0.7, coreRotSpeed: 1.0,
-            nodesOpacity: 0.4, archOpacity: 0.2,
-            duration: 2.8,
-            ease: "power2.inOut",
-            onStart: () => {
-                updateIntroWord("GRID", "3D MEDIA MATRICES // STACKING");
-            }
-        })
-        // Step 4: CREATIVE (Orbit surrounding artwork)
-        .to(sceneState, {
-            camX: 1.8, camY: -0.5, camZ: 6.0,
-            coreEnergy: 0.9, coreRotSpeed: 1.4,
-            nodesOpacity: 0.6, archOpacity: 0.4,
-            duration: 2.8,
-            ease: "power2.inOut",
-            onStart: () => {
-                updateIntroWord("CREATIVE", "GENERATIVE SYNTHESIS // ONLINE");
-            }
-        })
-        // Step 5: NET (Animate glowing connections)
-        .to(sceneState, {
-            camX: 0, camY: 0, camZ: 14.0,
-            coreEnergy: 1.0, coreRotSpeed: 1.8,
-            nodesOpacity: 0.8, archOpacity: 0.7,
-            duration: 2.8,
-            ease: "power2.inOut",
-            onStart: () => {
-                updateIntroWord("NET", "NEURAL SIGNAL CORES // LINKED");
-            }
-        })
-        // Step 6: Home state reveal (Dolly to final home view)
-        .to(sceneState, {
-            camX: 3.2, camY: 0, camZ: 8.5,
-            coreX: 3.2, coreY: 0, coreZ: 0,
-            duration: 2.8,
-            ease: "power3.inOut",
-            onStart: () => {
-                const txt = document.getElementById('intro-word-text');
-                const sub = document.getElementById('intro-word-sub');
-                if (txt && sub) {
-                    gsap.to(txt, { opacity: 0, filter: 'blur(10px)', scale: 1.1, duration: 1.0 });
-                    gsap.to(sub, { opacity: 0, duration: 1.0 });
-                }
-            }
-        });
+    } else {
+        setTimeout(() => {
+            initHero3D();
+        }, 50);
     }
 
-    function updateIntroWord(word, subtitle) {
-        const textEl = document.getElementById('intro-word-text');
-        const subEl = document.getElementById('intro-word-sub');
-        if (!textEl || !subEl) return;
-
-        gsap.killTweensOf([textEl, subEl]);
-        
-        textEl.textContent = word;
-        subEl.textContent = subtitle;
-
-        gsap.timeline()
-            .set(textEl, { opacity: 0, filter: 'blur(10px)', scale: 0.95 })
-            .set(subEl, { opacity: 0 })
-            .to(textEl, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.8, ease: "power2.out" })
-            .to(subEl, { opacity: 0.8, duration: 0.6 }, "-=0.4")
-            .to(textEl, { opacity: 0, filter: 'blur(10px)', scale: 1.05, duration: 0.8, delay: 1.0, ease: "power2.in" })
-            .to(subEl, { opacity: 0, duration: 0.6 }, "-=0.6");
-    }
+    function initLoader(callback) { if (callback) callback(); }
+    function runCinematicIntro() {}
+    function updateIntroWord() {}
 
     // --- 3. AUTO-HIDE HEADER ON SCROLL DIRECTION ---
     let lastScrollTop = 0;
@@ -354,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 5. UNIFIED PREMIUM THREE.JS 3D BACKDROP (CREATIVE STUDIO) ---
     let threeEngineActive = false;
-    initHero3D();
 
     function initHero3D() {
         const canvas = document.getElementById('canvas-3d');
@@ -396,24 +220,24 @@ document.addEventListener('DOMContentLoaded', () => {
         scene.add(ambientLight);
 
         // Core glowing energy point light
-        const coreLight = new THREE.PointLight(0x00d2ff, 5.0, 18);
+        const coreLight = new THREE.PointLight(0xffb000, 5.0, 18);
         scene.add(coreLight);
-
+ 
         // Rim light
         const rimLight = new THREE.DirectionalLight(0xffffff, 2.5);
         rimLight.position.set(6, 6, 3);
         scene.add(rimLight);
-
+ 
         const worldGroup = new THREE.Group();
         scene.add(worldGroup);
-
+ 
         const coreGroup = new THREE.Group();
         worldGroup.add(coreGroup);
-
+ 
         // Layer 1: Glowing energy nucleus
         const coreEnergyGeo = new THREE.SphereGeometry(0.35, 32, 32);
         const coreEnergyMat = new THREE.MeshBasicMaterial({
-            color: 0x00d2ff,
+            color: 0xffb000,
             transparent: true,
             opacity: 0.95
         });
@@ -470,15 +294,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ring3.rotation.y = Math.PI / 3;
         ringsGroup.add(ring3);
 
-        // Layer 4: Texture-mapped floating screen panels (Imagination fragments)
-        const textureLoader = new THREE.TextureLoader();
-        const texChatbot = textureLoader.load('./assets/project-chatbot.jpg');
-        const texContent = textureLoader.load('./assets/project-content.jpg');
-        const texPython = textureLoader.load('C:/Users/DELL/.gemini/antigravity/brain/41173b6d-548e-4eca-af1c-f756f0fd642e/project_chronos_new_1787410464862.jpg');
-        const texWeb = textureLoader.load('./assets/project-web.jpg');
-
+        // Layer 4: Floating screen panels (Imagination fragments)
         const panelGeo = new THREE.PlaneGeometry(1.6, 1.0); // 16:10 aspect
-        const textures = [texChatbot, texContent, texPython, texWeb];
         const panelPositions = [
             new THREE.Vector3(-2.8, 1.3, 2.0),
             new THREE.Vector3(2.8, -1.1, -1.0),
@@ -486,13 +303,14 @@ document.addEventListener('DOMContentLoaded', () => {
             new THREE.Vector3(3.2, 1.4, -6.0)
         ];
         const panels = [];
+        window.threePanels = panels; // Attach globally for progressive texture loading
 
         for (let i = 0; i < 4; i++) {
             const panelMat = new THREE.MeshBasicMaterial({
-                map: textures[i],
+                color: 0x050608,
                 side: THREE.DoubleSide,
                 transparent: true,
-                opacity: 0.65
+                opacity: 0.15
             });
             const panel = new THREE.Mesh(panelGeo, panelMat);
             panel.position.copy(panelPositions[i]);
@@ -511,6 +329,37 @@ document.addEventListener('DOMContentLoaded', () => {
             }));
             coreGroup.add(line);
         }
+
+        // 3D progressive texture loading disabled for performance since panels are hidden
+        /*
+        setTimeout(() => {
+            const textureLoader = new THREE.TextureLoader();
+            const texturePaths = [
+                './assets/project-chatbot.jpg',
+                './assets/project-content.jpg',
+                'C:/Users/DELL/.gemini/antigravity/brain/41173b6d-548e-4eca-af1c-f756f0fd642e/project_chronos_new_1787410464862.jpg',
+                './assets/project-web.jpg'
+            ];
+
+            texturePaths.forEach((path, idx) => {
+                textureLoader.load(path, (texture) => {
+                    if (window.threePanels && window.threePanels[idx]) {
+                        const mat = window.threePanels[idx].material;
+                        mat.map = texture;
+                        mat.color.setHex(0xffffff);
+                        gsap.to(mat, {
+                            opacity: 0.65,
+                            duration: 1.2,
+                            ease: "power2.out",
+                            onStart: () => {
+                                mat.needsUpdate = true;
+                            }
+                        });
+                    }
+                });
+            });
+        }, 1500);
+        */
 
         // Layer 5: Glowing neural node cluster
         const neuralNodeCount = isMobile ? 8 : 16;
@@ -562,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
         const dustMat = new THREE.PointsMaterial({
-            color: 0x8c7bff,
+            color: 0xffb000,
             size: 0.055,
             transparent: true,
             opacity: 0.35
@@ -574,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const gridGroup = new THREE.Group();
         worldGroup.add(gridGroup);
 
-        const platformGrid = new THREE.GridHelper(80, 20, 0x8c7bff, 0x030305);
+        const platformGrid = new THREE.GridHelper(80, 20, 0xffb000, 0x030305);
         platformGrid.position.y = -5.0;
         platformGrid.material.transparent = true;
         platformGrid.material.opacity = 0.02;
@@ -582,12 +431,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Torus Gateways
         const gateGeo = new THREE.TorusGeometry(12, 0.025, 6, 64);
-        const gateMat = new THREE.MeshBasicMaterial({ color: 0x00d2ff, transparent: true, opacity: 0.08 });
+        const gateMat = new THREE.MeshBasicMaterial({ color: 0xffb000, transparent: true, opacity: 0.08 });
         for (let i = 0; i < 4; i++) {
             const gate = new THREE.Mesh(gateGeo, gateMat);
             gate.position.set(0, 0, 16 - i * 15);
             gridGroup.add(gate);
         }
+
+        // Hide heavy 3D structures to keep scene minimalist & clean (dust & ambient light only)
+        coreGroup.visible = false;
+        gridGroup.visible = false;
 
         // --- GSAP SCROLL-TRIGGER CHOREOGRAPHY ---
         if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -672,38 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tempV = new THREE.Vector3();
         function updateLabels() {
-            if (isMobile) {
-                labels.forEach(l => {
-                    const el = document.getElementById(l.id);
-                    if (el) el.style.display = 'none';
-                });
-                return;
-            }
-
-            labels.forEach(l => {
-                const el = document.getElementById(l.id);
-                if (el && l.obj) {
-                    l.obj.getWorldPosition(tempV);
-                    tempV.x += l.ox;
-                    tempV.y += l.oy;
-
-                    tempV.project(camera);
-
-                    if (tempV.z > 1 || Math.abs(tempV.x) > 1.1 || Math.abs(tempV.y) > 1.1) {
-                        el.classList.remove('visible');
-                        el.style.display = 'none';
-                        return;
-                    }
-
-                    el.style.display = 'block';
-                    el.classList.add('visible');
-
-                    const x = (tempV.x * 0.5 + 0.5) * window.innerWidth;
-                    const y = (tempV.y * -0.5 + 0.5) * window.innerHeight;
-
-                    el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
-                }
-            });
+            return; // Hologram labels deactivated in premium layout
         }
 
         // --- ANIMATION RENDERING LOOP ---
@@ -878,6 +700,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 duration: 0.8,
                 ease: 'power2.out'
             });
+        });
+
+        // Automation cards grid reveal
+        gsap.from('.automation-card', {
+            scrollTrigger: {
+                trigger: '.automation-grid',
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            },
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power2.out'
         });
 
         // Content format cards grid reveal
@@ -1262,12 +1098,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function sendWelcomeMessage() {
             appendMessage("Hi 👋 I'm Santosh's AI Assistant.", "assistant");
-            appendMessage("Ask me about his AI content, videos, creative work, AI tools, or collaboration.", "assistant", [
-                { text: "VIEW AI CONTENT", type: "action" },
-                { text: "MY AI VIDEOS", type: "action" },
+            appendMessage("Ask me about his AI automation workflows, cinematic videos, creative toolkit, or collaboration.", "assistant", [
+                { text: "AI AUTOMATION", type: "action" },
+                { text: "CINEMATIC VIDEOS", type: "action" },
+                { text: "CREATIVE TOOLKIT", type: "action" },
                 { text: "ABOUT SANTOSH", type: "action" },
-                { text: "AI TOOLS", type: "action" },
-                { text: "WORK WITH ME", type: "action" }
+                { text: "START A PROJECT", type: "action" }
             ]);
         }
 
@@ -1361,10 +1197,20 @@ document.addEventListener('DOMContentLoaded', () => {
             // Welcome greets
             if (containsAny(query, ['hi', 'hello', 'hey', 'start', 'greet', 'welcome'])) {
                 return {
-                    text: "Hello! I am Santosh's AI Assistant. How can I help you explore his creative work today?",
+                    text: "Hello! I am Santosh's AI Assistant. How can I help you explore his automation work and creative cinematic content today?",
                     suggestions: [
-                        { text: "MY AI VIDEOS", type: "action" },
-                        { text: "ABOUT SANTOSH", type: "action" }
+                        { text: "AI AUTOMATION", type: "action" },
+                        { text: "CINEMATIC VIDEOS", type: "action" }
+                    ]
+                };
+            }
+            // Automation
+            if (containsAny(query, ['automation', 'workflow', 'n8n', 'agent', 'integration', 'webhook', 'api', 'database'])) {
+                return {
+                    text: "Santosh builds intelligent AI automation systems and workflows:\n\n* **AI Workflows**: Connecting tools and tasks to run autonomously.\n* **AI Agents**: Creating systems that search, analyze, and execute tasks.\n* **Content Automation**: Linking video, voice, and image generators into pipelines.\n* **API Integrations**: Unifying models, databases, and business systems.",
+                    suggestions: [
+                        { text: "Explore Automation →", type: "scroll", target: "#automation" },
+                        { text: "Start a Project →", type: "scroll", target: "#contact" }
                     ]
                 };
             }
@@ -1373,7 +1219,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return {
                     text: "Santosh has created several outstanding AI videos: \n\n1. **'The Digital Shift'** - An AI cinematic short exploring human and AI integration.\n2. **'Chronos'** - A widescreen sci-fi trailer featuring synthetic clockwork characters.\n3. **'Echoes of Kathmandu'** - A visual documentary of Nepal's heritage merged into cyberpunk styles.\n4. **'Viral Commercial Reel'** - High-conversion social marketing visuals.",
                     suggestions: [
-                        { text: "Explore AI videos →", type: "scroll", target: "#videos" },
+                        { text: "Explore AI videos →", type: "scroll", target: "#work" },
                         { text: "Contact Santosh →", type: "scroll", target: "#contact" }
                     ]
                 };
@@ -1388,9 +1234,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             }
             // Tools
-            if (containsAny(query, ['tool', 'software', 'technology', 'midjourney', 'runway', 'sdxl', 'stable diffusion', 'elevenlabs', 'suno', 'luma'])) {
+            if (containsAny(query, ['tool', 'software', 'technology', 'midjourney', 'runway', 'sdxl', 'stable diffusion', 'elevenlabs', 'suno', 'luma', 'kling'])) {
                 return {
-                    text: "Santosh's creative toolkit includes: \n\n* **Video Generation**: Runway Gen-2/3, Luma Dream Machine\n* **Image Creation**: Midjourney v6, Stable Diffusion XL, Magnific AI\n* **Audio & Voice**: ElevenLabs (speech), Suno AI (music)\n* **Editing**: Adobe Premiere Pro, CapCut",
+                    text: "Santosh's creative toolkit includes: \n\n* **Video Generation**: Kling, Runway, Luma\n* **Image Creation**: Midjourney, Stable Diffusion, Magnific AI\n* **Audio & Voice**: ElevenLabs, AI Voice tools\n* **Automation**: n8n, APIs, AI Agents, Webhooks\n* **Editing**: CapCut, Premiere Pro, After Effects",
                     suggestions: [
                         { text: "See his AI tools →", type: "scroll", target: "#toolkit" }
                     ]
@@ -1399,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // About Santosh
             if (containsAny(query, ['about', 'santosh', 'who is', 'creator', 'location', 'nepal', 'bardiya'])) {
                 return {
-                    text: "Santosh Kandel is an AI Content Creator based in Bardiya, Nepal. He specializes in turning imaginative ideas into cinematic videos, visuals, character designs, and digital short films using generative models. He acts as a digital creator and art director, not as a programmer.",
+                    text: "Santosh Kandel is an AI Automation Builder & Cinematic Content Creator based in Bardiya, Nepal. He explores the intersection of intelligent systems and cinematic storytelling — building automation workflows while creating visual stories, characters, and content with AI.",
                     suggestions: [
                         { text: "Read biography →", type: "scroll", target: "#about" }
                     ]
@@ -1435,10 +1281,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Fallback
             return {
-                text: "I don't have that specific information in my database. Feel free to ask about Santosh's AI content, videos, characters, tools, or how to contact him!",
+                text: "I don't have that specific information in my database. Feel free to ask about Santosh's AI automation, videos, characters, tools, or how to contact him!",
                 suggestions: [
                     { text: "ABOUT SANTOSH", type: "action" },
-                    { text: "WORK WITH ME", type: "action" }
+                    { text: "START A PROJECT", type: "action" }
                 ]
             };
         }

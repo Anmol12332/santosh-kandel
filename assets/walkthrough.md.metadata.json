@@ -1,0 +1,5 @@
+{
+  "summary": "Walkthrough documenting the instant load performance optimization. Explains preloader bypasses, immediate content display on frame paint, idle frame WebGL execution, and lazy-loading all assets.",
+  "updatedAt": "2026-08-22T16:03:49.683834100Z",
+  "userFacing": true
+}
