@@ -1,988 +1,463 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santosh Kandel | AI Automation &amp; Cinematic AI Creator</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Santosh Kandel builds intelligent AI automation systems and creates cinematic AI videos, characters, and stories that turn ideas into experiences.">
-    <meta name="keywords"
-        content="Santosh Kandel, AI Automation, AI Content Creator, n8n workflows, AI Video, AI Agent Developer, Cinematic AI, GenAI Storytelling, AI Character Design, Nepal, Bardiya">
-    <meta name="author" content="Santosh Kandel">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Santosh Kandel | AI Automation &amp; Cinematic AI Creator">
-    <meta property="og:description"
-        content="Explore the AI automation and cinematic creator portfolio of Santosh Kandel, featuring intelligent systems and digital story worlds.">
-    <meta property="og:image" content="./assets/avatar.jpg">
-
-    <!-- FontAwesome & Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./styles.css">
+    <title>SOLO YATRI &mdash; AI Content Creator &amp; AI Automation Specialist</title>
+    <meta name="description" content="Solo Yatri creates cinematic AI content and builds intelligent AI automation workflows using modern creative and automation technologies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <!-- Cinematic Loading Screen -->
-    <div id="loader">
-        <div class="loader-content">
-            <div class="loader-spinner">
-                <div class="spinner-ring ring-outer"></div>
-                <div class="spinner-ring ring-inner"></div>
-                <div class="spinner-core"></div>
-            </div>
-            <div class="loader-status">
-                <div class="status-subtitle">INITIALIZING CREATIVE STUDIO</div>
-                <h3 class="status-title">LOADING AI RENDERING ENGINE</h3>
-                <div class="loader-progress-container">
-                    <div class="loader-progress-bar" id="loader-progress"></div>
-                </div>
-                <div class="status-meta">
-                    <span class="status-percentage" id="loader-percent">00%</span>
-                    <span class="status-sys-text" id="loader-sys-text">CONNECTING_CORES...</span>
-                </div>
-            </div>
+    <div id="webgl-container"></div>
+    
+    <nav class="main-nav">
+        <div class="nav-brand">SOLO YATRI</div>
+        <div class="hamburger" id="mobile-menu-btn">
+            <span></span><span></span><span></span>
         </div>
-    </div>
-
-    <!-- Cinematic 3D Journey Overlay -->
-    <div id="cinematic-overlay">
-        <div class="intro-word-box">
-            <h2 class="intro-word" id="intro-word-text">WRITING</h2>
-            <span class="intro-word-sub" id="intro-word-sub">AI NARRATIVE DECK // SYNCHRONIZING</span>
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#ai-content">AI Content</a>
+            <a href="#automation">Automation</a>
+            <a href="#projects">Projects</a>
+            <a href="#process">Process</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="btn btn-primary nav-cta">Let's Work Together</a>
         </div>
-    </div>
+    </nav>
 
-    <!-- Custom Cursor (Desktop only) -->
-    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
-    <div class="custom-cursor-ring" id="custom-cursor-ring"></div>
-
-    <!-- Unified Cinematic WebGL 3D Canvas Backdrop -->
-    <canvas id="canvas-3d"></canvas>
-
-    <!-- --- FLOATING HEADER / NAVIGATION --- -->
-    <header id="header" class="cinematic-fade">
-        <div class="container">
-            <a href="#home" class="logo">
-                <span>SANTOSH</span>KANDEL
-            </a>
-
-            <nav class="nav-links" id="nav-menu">
-                <a href="#home" class="nav-link active">HOME</a>
-                <a href="#automation" class="nav-link">AUTOMATION</a>
-                <a href="#content" class="nav-link">CONTENT</a>
-                <a href="#work" class="nav-link">WORK</a>
-                <a href="#process" class="nav-link">PROCESS</a>
-                <a href="#about" class="nav-link">ABOUT</a>
-                <a href="#contact" class="nav-link">CONTACT</a>
-            </nav>
-
-            <div class="header-actions">
-                <a href="#contact" class="btn-nav-cta">START A PROJECT</a>
-                <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark/light mode">
-                    <i class="fa-solid fa-moon moon-icon"></i>
-                    <i class="fa-solid fa-sun sun-icon"></i>
-                </button>
-                <div class="hamburger" id="hamburger-menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+    <main class="scroll-content">
+        
+        <!-- Hero Section -->
+        <section class="section hero" id="home">
+            <div class="hero-left">
+                <h1 class="brand-title">SANTOSH KANDEL</h1>
+                <h2 class="hero-subtitle">AI CONTENT CREATOR<br><span class="cross">&times;</span><br>AI AUTOMATION SPECIALIST</h2>
+                <p class="hero-desc">I create cinematic AI content and build intelligent workflows that turn ideas into scalable digital systems.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Let's Work Together</a>
                 </div>
             </div>
-        </div>
-    </header>
-
-    <!-- --- HERO SECTION --- -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content cinematic-fade">
-                    <span class="hero-tag">AI AUTOMATION × AI CONTENT CREATION</span>
-                    <h1 class="hero-title">SANTOSH KANDEL</h1>
-                    <h2 class="hero-subtitle highlight-brand">AI AUTOMATION.<br>CINEMATIC CONTENT.<br>BUILT WITH AI.</h2>
-                    <p class="hero-desc">
-                        I build AI-powered automation systems and create cinematic videos, characters, visuals, and stories that turn ideas into experiences.
-                    </p>
-                    <div class="hero-btns">
-                        <a href="#work" class="btn btn-primary">EXPLORE MY WORK</a>
-                        <a href="#contact" class="btn btn-secondary">START A PROJECT</a>
-                    </div>
+            <!-- 3D Nepal Flag Container -->
+            <div id="hero-nepal-flag-container" class="hero-flag-container"></div>
+            <div class="hero-right">
+                <div class="avatar-container">
+                    <img src="assets/avatar.jpg" alt="SOLO YATRI Creator Portrait" class="creator-avatar">
                 </div>
+            </div>
+        </section>
 
-                <div class="hero-visual">
-                    <div id="hero-3d-container"></div>
-                    <div class="avatar-wrapper">
-                        <div class="avatar-inner">
-                            <img id="profile-avatar-img" src="./assets/avatar.jpg" alt="Santosh Kandel">
-                        </div>
-                        <span class="avatar-credit">AI CREATIVE ENGINE // ACTIVE</span>
+        <!-- About / Introduction -->
+        <section class="section introduction" id="about">
+            <div class="content-block text-center max-w-800 mx-auto">
+                <h2 class="section-heading">Creative Mind.<br>Technical Workflow.</h2>
+                <p class="section-sub">I combine AI-powered creativity with practical automation to turn ideas, content and repetitive processes into efficient digital experiences.</p>
+                
+                <div class="capabilities-grid mt-4">
+                    <div class="cap-card">
+                        <span class="cap-num">01 &mdash; Create</span>
+                        <p>AI video, visual storytelling, editing and creative direction.</p>
+                    </div>
+                    <div class="cap-card">
+                        <span class="cap-num">02 &mdash; Automate</span>
+                        <p>n8n workflows, APIs, AI agents and repetitive business processes.</p>
+                    </div>
+                    <div class="cap-card">
+                        <span class="cap-num">03 &mdash; Build</span>
+                        <p>AI-powered digital experiences, tools and systems.</p>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="scroll-down cinematic-fade" id="scroll-to-about">
-            <span>ENTER THE ENGINE</span>
-            <div class="mouse-icon">
-                <div class="mouse-wheel"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- MARQUEE TRANSITION STRIP --- -->
-    <div class="marquee-container reveal-element">
-        <div class="marquee-content">
-            <span>AI AUTOMATION</span>
-            <span>AI CONTENT CREATION</span>
-            <span>CINEMATIC STORYTELLING</span>
-            <span>AI VIDEO</span>
-            <span>AI CHARACTERS</span>
-            <span>WORKFLOW SYSTEMS</span>
-            <span>VISUAL STORIES</span>
-            <!-- Duplicate for loop -->
-            <span>AI AUTOMATION</span>
-            <span>AI CONTENT CREATION</span>
-            <span>CINEMATIC STORYTELLING</span>
-            <span>AI VIDEO</span>
-            <span>AI CHARACTERS</span>
-            <span>WORKFLOW SYSTEMS</span>
-            <span>VISUAL STORIES</span>
-        </div>
-    </div>
-
-    <!-- --- AI AUTOMATION --- -->
-    <section id="automation" class="section reveal-element">
-        <div class="container">
-            <span class="section-tag">01 / AI AUTOMATION</span>
-            <h2 class="section-title">Systems that <span>work smarter.</span></h2>
-            <p class="section-subtitle">Building intelligent, autonomous workflows and backend integrations that connect models, tools, and databases to automate digital complexity.</p>
-
-            <div class="automation-layout-wrapper">
-                <!-- Left Visual Panel -->
-                <div class="automation-visual-panel glass-card">
-                    <img src="./assets/automation_lab.jpg" alt="AI Automation Laboratory Nodes & Systems" loading="lazy" decoding="async">
-                    <div class="visual-panel-overlay">
-                        <span class="panel-tag">CORE FLOW ENGINE</span>
-                        <h4 class="panel-title">Automation Lab</h4>
-                    </div>
+        <!-- AI Content Creation Section -->
+        <section class="section ai-content" id="ai-content">
+            <div class="content-block split-layout">
+                <div class="split-left">
+                    <img src="assets/content_studio.jpg" alt="AI Content Studio" class="featured-img" loading="lazy" onerror="this.src='assets/abstract_3d_env.jpg'">
                 </div>
-
-                <!-- Right Grid of Cards -->
-                <div class="automation-grid">
-                    <!-- Card 1: AI Workflows -->
-                    <div class="automation-card glass-card">
-                        <div class="automation-icon"><i class="fa-solid fa-network-wired"></i></div>
-                        <h3 class="automation-title">AI Workflows</h3>
-                        <p class="automation-desc">Automating repetitive digital tasks and connecting pipelines using custom workflow engines.</p>
-                        <div class="automation-tech-stack">
-                            <span>n8n</span>
-                            <span>APIs</span>
-                            <span>Webhooks</span>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: AI Agents -->
-                    <div class="automation-card glass-card">
-                        <div class="automation-icon"><i class="fa-solid fa-robot"></i></div>
-                        <h3 class="automation-title">AI Agents</h3>
-                        <p class="automation-desc">Designing intelligent systems that can search, process information, and execute multi-step digital tasks autonomously.</p>
-                        <div class="automation-tech-stack">
-                            <span>AI Models</span>
-                            <span>Agents</span>
-                            <span>Databases</span>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Content Automation -->
-                    <div class="automation-card glass-card">
-                        <div class="automation-icon"><i class="fa-solid fa-clapperboard"></i></div>
-                        <h3 class="automation-title">Content Automation</h3>
-                        <p class="automation-desc">Connecting visual models, rendering APIs, and script engines into repeatable content production pipelines.</p>
-                        <div class="automation-tech-stack">
-                            <span>n8n</span>
-                            <span>AI Image APIs</span>
-                            <span>Video Generators</span>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: API & Tool Integration -->
-                    <div class="automation-card glass-card">
-                        <div class="automation-icon"><i class="fa-solid fa-plug"></i></div>
-                        <h3 class="automation-title">API & Tool Integration</h3>
-                        <p class="automation-desc">Connecting LLMs, spreadsheets, databases, messaging channels, and everyday applications into useful business workflows.</p>
-                        <div class="automation-tech-stack">
-                            <span>APIs</span>
-                            <span>Databases</span>
-                            <span>Webhooks</span>
-                        </div>
-                    </div>
+                <div class="split-right">
+                    <span class="label">AI CONTENT STUDIO</span>
+                    <h2 class="section-heading">From imagination to cinematic visuals.</h2>
+                    <ul class="capability-list">
+                        <li>AI Video</li>
+                        <li>AI Images</li>
+                        <li>AI Characters</li>
+                        <li>AI Storytelling</li>
+                        <li>Prompt Architecture</li>
+                        <li>Short-form Social Content</li>
+                        <li>Creative Concepts</li>
+                        <li>AI-assisted Editing</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- --- AI CONTENT CREATION --- -->
-    <section id="content" class="section reveal-element">
-        <div class="container">
-            <span class="section-tag">02 / AI CONTENT CREATION</span>
-            <h2 class="section-title">Ideas become <span>cinematic worlds.</span></h2>
-            <p class="section-subtitle">I craft immersive visual stories, digital characters, and high-fidelity video sequences using cutting-edge artificial intelligence tools.</p>
-
-            <div class="content-layout-wrapper">
-                <!-- Left Showcase Grid -->
-                <div class="content-showcase-grid">
-                    <!-- Card 1: Cinematic AI Videos -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-video"></i></div>
-                        <h3 class="format-title">Cinematic AI Videos</h3>
-                        <p class="format-desc">Trailers, short films, cinematic sequences, and narrative digital shorts rendered via modern frame synthesizers.</p>
-                    </div>
-
-                    <!-- Card 2: AI Visuals -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                        <h3 class="format-title">AI Visuals</h3>
-                        <p class="format-desc">Cinematic environments, detailed concept visuals, and creative illustration composites generated via diffusion models.</p>
-                    </div>
-
-                    <!-- Card 3: AI Characters -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-user-gear"></i></div>
-                        <h3 class="format-title">AI Characters</h3>
-                        <p class="format-desc">Consistent digital actors and recurring avatars designed for narrative consistency and custom scene layouts.</p>
-                    </div>
-
-                    <!-- Card 4: AI Storytelling -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-book-open"></i></div>
-                        <h3 class="format-title">AI Storytelling</h3>
-                        <p class="format-desc">Interactive scripts, detailed scene boards, dialogues, and continuous narrative story universes.</p>
-                    </div>
-
-                    <!-- Card 5: Short-Form Content -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                        <h3 class="format-title">Short-Form Content</h3>
-                        <p class="format-desc">Engaging vertical short stories, TikToks, Reels, and Shorts optimized for organic channel algorithms.</p>
-                    </div>
-
-                    <!-- Card 6: Creative Experiments -->
-                    <div class="content-format-card glass-card">
-                        <div class="format-icon"><i class="fa-solid fa-atom"></i></div>
-                        <h3 class="format-title">Creative Experiments</h3>
-                        <p class="format-desc">Exploring cutting-edge research in text-to-speech, neural music generation, voice acting, and camera path models.</p>
-                    </div>
-                </div>
-
-                <!-- Right Visual Panel -->
-                <div class="content-visual-panel glass-card">
-                    <img src="./assets/hero_studio.jpg" alt="AI Film Director Production Workstation" loading="lazy" decoding="async">
-                    <div class="visual-panel-overlay">
-                        <span class="panel-tag">CREATIVE LABORATORY</span>
-                        <h4 class="panel-title">Production Studio</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- FEATURED WORK / REEL SECTION --- -->
-    <section id="work" class="section bg-secondary reveal-element">
-        <div class="container">
-            <span class="section-tag">03 / FEATURED WORK</span>
-            <h2 class="section-title">Cinematic Reel &amp; <span>Projects</span></h2>
-            <p class="section-subtitle">A curated selection of cinematic AI video trailers, short films, visual stories, and brand campaigns designed and compiled using advanced AI workflows.</p>
-
-            <div class="projects-grid">
-                <!-- Poster 1: The Digital Shift -->
-                <div class="project-card-wrapper">
-                    <div class="project-card-inner glass-card">
-                        <div class="project-media-wrapper">
-                            <img id="project-chatbot-img" src="./assets/project-digital-shift.jpg" alt="The Digital Shift Film Poster" loading="lazy" decoding="async">
-                            <div class="project-play-btn"><i class="fa-solid fa-play"></i></div>
-                            <div class="project-card-shine"></div>
-                        </div>
-                        <div class="project-card-content">
-                            <span class="project-card-tag">AI CINEMATIC SHORT</span>
-                            <h3 class="project-card-title">"The Digital Shift"</h3>
-                            <p class="project-card-desc">
-                                A high-concept visual story exploring the intersection of human consciousness and artificial systems, generated using Runway Gen-2.
-                            </p>
-                            <div class="project-card-tech">
-                                <span>Runway Gen-2</span>
-                                <span>Midjourney</span>
-                                <span>ElevenLabs</span>
-                            </div>
-                            <a href="#contact" class="project-card-link">WATCH SHORTS <i class="fa-solid fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Poster 2: Chronos -->
-                <div class="project-card-wrapper">
-                    <div class="project-card-inner glass-card">
-                        <div class="project-media-wrapper">
-                            <img id="project-chronos-img" src="./assets/project-chronos.jpg" alt="Chronos Trailer Poster" loading="lazy" decoding="async">
-                            <div class="project-play-btn"><i class="fa-solid fa-play"></i></div>
-                            <div class="project-card-shine"></div>
-                        </div>
-                        <div class="project-card-content">
-                            <span class="project-card-tag">AI TRAILER</span>
-                            <h3 class="project-card-title">"Chronos"</h3>
-                            <p class="project-card-desc">
-                                A cinematic sci-fi trailer detailing a journey through temporal loops, featuring high-fidelity synthetic characters and volumetric scene lighting.
-                            </p>
-                            <div class="project-card-tech">
-                                <span>Runway Gen-3</span>
-                                <span>ElevenLabs</span>
-                                <span>Stable Diffusion</span>
-                            </div>
-                            <a href="#contact" class="project-card-link">WATCH TRAILER <i class="fa-solid fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Poster 3: Echoes of Kathmandu -->
-                <div class="project-card-wrapper">
-                    <div class="project-card-inner glass-card">
-                        <div class="project-media-wrapper">
-                            <img id="project-web-img" src="./assets/project-kathmandu.jpg" alt="Echoes of Kathmandu Poster" loading="lazy" decoding="async">
-                            <div class="project-play-btn"><i class="fa-solid fa-play"></i></div>
-                            <div class="project-card-shine"></div>
-                        </div>
-                        <div class="project-card-content">
-                            <span class="project-card-tag">NEPALI CINEMA</span>
-                            <h3 class="project-card-title">"Echoes of Kathmandu"</h3>
-                            <p class="project-card-desc">
-                                A visual documentary mapping the cultural heritage of Kathmandu into futuristic cyberpunk realms, utilizing custom style transfer and AI generation models.
-                            </p>
-                            <div class="project-card-tech">
-                                <span>Midjourney</span>
-                                <span>Magnific AI</span>
-                                <span>Runway</span>
-                            </div>
-                            <a href="#contact" class="project-card-link">ENTER ARCHIVE <i class="fa-solid fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Poster 4: Viral AI Commercial Reel -->
-                <div class="project-card-wrapper">
-                    <div class="project-card-inner glass-card">
-                        <div class="project-media-wrapper">
-                            <img id="project-content-img" src="./assets/project-commercial.jpg" alt="Viral AI Commercial Poster" loading="lazy" decoding="async">
-                            <div class="project-play-btn"><i class="fa-solid fa-play"></i></div>
-                            <div class="project-card-shine"></div>
-                        </div>
-                        <div class="project-card-content">
-                            <span class="project-card-tag">BRAND CONTENT</span>
-                            <h3 class="project-card-title">Viral Commercial Reel</h3>
-                            <p class="project-card-desc">
-                                A high-converting promotional commercial reel created for modern digital channels, utilizing custom AI animation pipelines.
-                            </p>
-                            <div class="project-card-tech">
-                                <span>Stable Diffusion</span>
-                                <span>Premiere Pro</span>
-                                <span>CapCut</span>
-                            </div>
-                            <a href="#contact" class="project-card-link">WATCH REEL <i class="fa-solid fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- AI CHARACTER SHOWCASE --- -->
-    <section id="characters" class="section reveal-element">
-        <div class="container">
-            <span class="section-tag">04 / SYNTHETIC ACTORS</span>
-            <h2 class="section-title">Characters built for <span>stories.</span></h2>
-            <p class="section-subtitle">Consistent digital entities designed to play recurring roles across interconnected narrative universes.</p>
-
-            <div class="character-grid">
-                <!-- Character 1 -->
-                <div class="character-card glass-card">
-                    <div class="char-media-box">
-                        <img src="./assets/char_archivist.jpg" alt="The Archivist portrait" loading="lazy" decoding="async">
-                        <div class="char-lighting-overlay gold-flare"></div>
-                    </div>
-                    <div class="char-info">
-                        <span class="char-id">ACTOR_01</span>
-                        <h3 class="char-name">The Archivist</h3>
-                        <p class="char-role">A holographic keeper storing fading organic memories in quantum storage rings. Features dramatic gold/blue key light.</p>
-                        <span class="char-class">METAPHYSICAL CHARACTER</span>
-                    </div>
-                </div>
-
-                <!-- Character 2 -->
-                <div class="character-card glass-card">
-                    <div class="char-media-box">
-                        <img src="./assets/char_vespera.jpg" alt="Vespera portrait" loading="lazy" decoding="async">
-                        <div class="char-lighting-overlay blue-flare"></div>
-                    </div>
-                    <div class="char-info">
-                        <span class="char-id">ACTOR_02</span>
-                        <h3 class="char-name">Vespera</h3>
-                        <p class="char-role">A synthetic scout mapping temporal shifts in the deep outer rim, navigating coordinate paths. High rim highlights.</p>
-                        <span class="char-class">SYNTHETIC NAVIGATOR</span>
-                    </div>
-                </div>
-
-                <!-- Character 3 -->
-                <div class="character-card glass-card">
-                    <div class="char-media-box">
-                        <img src="./assets/char_wanderer.jpg" alt="The Wanderer portrait" loading="lazy" decoding="async">
-                        <div class="char-lighting-overlay steel-flare"></div>
-                    </div>
-                    <div class="char-info">
-                        <span class="char-id">ACTOR_03</span>
-                        <h3 class="char-name">The Wanderer</h3>
-                        <p class="char-role">An automated explorer traveling the Anamorphic Sands for centuries, looking for energy signals. Cool metallic tones.</p>
-                        <span class="char-class">CYBERNETIC SCOUT</span>
-                    </div>
-                </div>
-
-                <!-- Character 4 -->
-                <div class="character-card glass-card">
-                    <div class="char-media-box">
-                        <img src="./assets/char_aria.jpg" alt="Aria portrait" loading="lazy" decoding="async">
-                        <div class="char-lighting-overlay purple-flare"></div>
-                    </div>
-                    <div class="char-info">
-                        <span class="char-id">ACTOR_04</span>
-                        <h3 class="char-name">Aria</h3>
-                        <p class="char-role">A neural singer converting bio-signals into visible frequency streams and colored light waves. Soft biometric glow.</p>
-                        <span class="char-class">NEURAL HARMONIZER</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- AI VISUAL GALLERY (MASONRY LAYOUT) --- -->
-    <section id="visuals" class="section bg-secondary reveal-element">
-        <div class="container">
-            <span class="section-tag">CONCEPT ARTWORK</span>
-            <h2 class="section-title">AI VISUAL <span>GALLERY</span></h2>
-            <p class="section-subtitle">Curated visual fragments exploring landscape layouts, abstract styles, and portrait details.</p>
-
-            <div class="visuals-masonry-grid">
-                <div class="visuals-masonry-item glass-card">
-                    <img src="./assets/automation_lab.jpg" alt="AI Generated Frame 1" loading="lazy" decoding="async">
-                    <div class="visual-card-details">
-                        <h4>Automation Engine</h4>
-                        <span>N8N / WORKFLOW LOGIC</span>
-                    </div>
-                </div>
-
-                <div class="visuals-masonry-item glass-card">
-                    <img src="./assets/project-commercial.jpg" alt="AI Generated Frame 2" loading="lazy" decoding="async">
-                    <div class="visual-card-details">
-                        <h4>Premium Product Visual</h4>
-                        <span>CINEMATIC RENDER</span>
-                    </div>
-                </div>
-
-                <div class="visuals-masonry-item glass-card">
-                    <img src="./assets/project-digital-shift.jpg" alt="AI Generated Frame 3" loading="lazy" decoding="async">
-                    <div class="visual-card-details">
-                        <h4>Neural Interface</h4>
-                        <span>MIDJOURNEY / COGNITIVE DESIGN</span>
-                    </div>
-                </div>
-
-                <div class="visuals-masonry-item glass-card">
-                    <img src="./assets/project-kathmandu.jpg" alt="AI Generated Frame 4" loading="lazy" decoding="async">
-                    <div class="visual-card-details">
-                        <h4>Kathmandu Heritage</h4>
-                        <span>NEPAL CULTURAL FUTURE</span>
-                    </div>
-                </div>
-
-                <div class="visuals-masonry-item glass-card">
-                    <img src="./assets/project-chronos.jpg" alt="AI Generated Frame 5" loading="lazy" decoding="async">
-                    <div class="visual-card-details">
-                        <h4>Temporal Loops</h4>
-                        <span>CHRONOS CINEMA FRAME</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- CREATIVE PROCESS TIMELINE (5 STEPS) --- -->
-    <section class="section reveal-element" id="process">
-        <div class="container">
-            <span class="section-tag">05 / PRODUCTION WORKFLOW</span>
-            <h2 class="section-title">Creative <span>Process</span></h2>
-            <p class="section-subtitle">How raw conceptual ideas are transformed into finished, high-production cinematic AI content.</p>
-
-            <div class="process-track">
-                <!-- Progress Line -->
-                <div class="process-progress-line">
-                    <span class="process-bar-indicator" id="process-bar"></span>
-                </div>
-
-                <div class="process-steps">
-                    <!-- Step 1 -->
-                    <div class="process-step-node" data-step="1">
-                        <div class="step-num-box">01</div>
-                        <h4 class="step-title">IDEA</h4>
-                        <p class="step-desc">Concept, story direction, and narrative scripting.</p>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="process-step-node" data-step="2">
-                        <div class="step-num-box">02</div>
-                        <h4 class="step-title">PROMPT</h4>
-                        <p class="step-desc">Visual language, camera angles, and lighting parameters design.</p>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div class="process-step-node" data-step="3">
-                        <div class="step-num-box">03</div>
-                        <h4 class="step-title">GENERATE</h4>
-                        <p class="step-desc">AI video, image, voice, and soundtrack layers rendering.</p>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div class="process-step-node" data-step="4">
-                        <div class="step-num-box">04</div>
-                        <h4 class="step-title">EDIT</h4>
-                        <p class="step-desc">Cutting sequences, color grading, and ambient sound design.</p>
-                    </div>
-
-                    <!-- Step 5 -->
-                    <div class="process-step-node" data-step="5">
-                        <div class="step-num-box">05</div>
-                        <h4 class="step-title">FINAL</h4>
-                        <p class="step-desc">Polished cinematic deliverables ready for distribution.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- ABOUT ME SECTION --- -->
-    <section id="about" class="section reveal-element">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-info">
-                    <span class="section-tag">BIOGRAPHY</span>
-                    <h2 class="section-title">Santosh <span>Kandel</span></h2>
-                    <p class="section-subtitle">AI AUTOMATION &amp; CONTENT CREATOR</p>
-                    
-                    <div class="about-text">
-                        <p>
-                            I explore the intersection of intelligent systems and cinematic storytelling — building automation workflows while creating visual stories, characters, and content with AI.
-                        </p>
-                        <p>
-                            By combining workflow logic, API connections, and generative visual models, I construct both the backend systems that automate digital pipelines and the creative videos that capture attention.
-                        </p>
-                    </div>
-
-                    <div class="about-focus-grid">
-                        <div class="focus-item">
-                            <span class="focus-num">01</span>
-                            <span class="focus-title">AI Automation</span>
-                            <p class="focus-desc">Designing workflows and connecting APIs to automate digital tasks and pipelines.</p>
-                        </div>
-                        <div class="focus-item">
-                            <span class="focus-num">02</span>
-                            <span class="focus-title">Cinematic AI Video</span>
-                            <p class="focus-desc">Crafting cinematic short films, trailers, and narrative scenes using generative video models.</p>
-                        </div>
-                        <div class="focus-item">
-                            <span class="focus-num">03</span>
-                            <span class="focus-title">AI Characters</span>
-                            <p class="focus-desc">Structuring consistent recurring virtual actors across different scenes and styles.</p>
-                        </div>
-                        <div class="focus-item">
-                            <span class="focus-num">04</span>
-                            <span class="focus-title">Creative Experiments</span>
-                            <p class="focus-desc">Exploring next-generation tech like text-to-speech, synthetic music, and AI tool integrations.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="about-meta-card glass-card">
-                    <div class="meta-avatar">
-                        <img src="./assets/avatar.jpg" alt="Santosh Kandel" loading="lazy" decoding="async">
-                    </div>
-                    <div class="meta-details">
-                        <div class="meta-details">
-                            <div class="meta-detail-row">
-                                <span class="meta-label">IDENTITY</span>
-                                <span class="meta-value text-accent">AI AUTOMATION &amp; CREATOR</span>
-                            </div>
-                            <div class="meta-detail-row">
-                                <span class="meta-label">TERRITORY</span>
-                                <span class="meta-value">Bardiya, Nepal &bull; Remote</span>
-                            </div>
-                            <div class="meta-detail-row">
-                                <span class="meta-label">EMAIL ADDRESS</span>
-                                <span class="meta-value">Santoshkandel232@gmail.com</span>
-                            </div>
-                            <div class="meta-detail-row">
-                                <span class="meta-label">AVAILABILITY</span>
-                                <span class="meta-value text-accent">AVAILABLE FOR COLLABORATIONS</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CreatorHub Visual Card -->
-                <div class="about-workstation-card glass-card">
-                    <img src="./assets/content_studio.jpg" alt="AI Content Creator Core" loading="lazy" decoding="async">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- AI TOOLS SECTION (CREATIVE TOOLKIT) --- -->
-    <section id="toolkit" class="section bg-secondary reveal-element">
-        <div class="container">
-            <span class="section-tag">06 / CREATIVE TOOLKIT</span>
-            <h2 class="section-title">Creative <span>Toolkit</span></h2>
-            <p class="section-subtitle">The artificial intelligence platforms, automation engines, and creative editing systems powering my workflows.</p>
-
-            <div class="toolkit-grid">
-                <!-- Card 1: AI Video -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-video"></i>
-                        <h3>AI Video</h3>
-                    </div>
-                    <p class="toolkit-desc">Generating fluid high-resolution clips, trailers, and motion frames.</p>
-                    <div class="toolkit-tags">
-                        <span>Kling</span>
-                        <span>Runway</span>
-                        <span>Google Flow</span>
-                        <span>Luma</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: AI Image -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-image"></i>
-                        <h3>AI Image</h3>
-                    </div>
-                    <p class="toolkit-desc">Designing digital concepts, consistent environments, and asset grids.</p>
-                    <div class="toolkit-tags">
-                        <span>Midjourney</span>
-                        <span>Stable Diffusion</span>
-                        <span>Magnific AI</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: AI Voice -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-microphone"></i>
-                        <h3>AI Voice</h3>
-                    </div>
-                    <p class="toolkit-desc">Synthesizing vocal patterns, speech dialogues, and narrative voices.</p>
-                    <div class="toolkit-tags">
-                        <span>ElevenLabs</span>
-                        <span>AI Voice tools</span>
-                    </div>
-                </div>
-
-                <!-- Card 4: AI Music -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-music"></i>
-                        <h3>AI Music</h3>
-                    </div>
-                    <p class="toolkit-desc">Composing ambient soundtracks and cinematic backing scores.</p>
-                    <div class="toolkit-tags">
-                        <span>Suno</span>
-                        <span>Udio</span>
-                    </div>
-                </div>
-
-                <!-- Card 5: Automation -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-network-wired"></i>
-                        <h3>Automation</h3>
-                    </div>
-                    <p class="toolkit-desc">Connecting APIs, models, webhooks, and databases into automated workflows.</p>
-                    <div class="toolkit-tags">
-                        <span>n8n</span>
-                        <span>APIs</span>
-                        <span>AI Agents</span>
-                        <span>Webhooks</span>
-                    </div>
-                </div>
-
-                <!-- Card 6: Editing -->
-                <div class="toolkit-card glass-card">
-                    <div class="toolkit-header">
-                        <i class="fa-solid fa-clapperboard"></i>
-                        <h3>Editing</h3>
-                    </div>
-                    <p class="toolkit-desc">Cutting sequences, pacing sequences, color grading, and mixing scores.</p>
-                    <div class="toolkit-tags">
-                        <span>CapCut</span>
-                        <span>Premiere Pro</span>
-                        <span>After Effects</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- SOCIAL MEDIA SHOWCASE (CREATIVE BROADCAST WALL) --- -->
-    <section id="social" class="section reveal-element">
-        <div class="container">
-            <div class="feed-header">
-                <div class="feed-title-block">
-                    <span class="section-tag">07 / CREATIVE FEED</span>
-                    <h2 class="section-title">Creative <span>Dashboard</span></h2>
-                </div>
-                <button class="edit-toggle-btn" id="feed-edit-toggle" title="Toggle upload mode to replace visuals">
-                    <i class="fa-solid fa-pen-to-square"></i> <span>EDIT_MODE: OFF</span>
-                </button>
-            </div>
-            <p class="section-subtitle">A premium digital showcase displaying my latest AI-generated videos, visuals, and storytelling channels.</p>
-
-            <!-- Social Media Filters -->
-            <div class="social-filter-bar">
-                <button class="social-filter-btn active" data-social-filter="all">ALL CONTENT</button>
-                <button class="social-filter-btn" data-social-filter="video">AI VIDEOS</button>
-                <button class="social-filter-btn" data-social-filter="image">AI IMAGES</button>
-                <button class="social-filter-btn" data-social-filter="character">AI CHARACTERS</button>
-                <button class="social-filter-btn" data-social-filter="story">AI STORIES</button>
-            </div>
-
-            <!-- Asymmetric / 3D Layout Grid -->
-            <div class="social-feed-grid" id="social-feed-grid">
-                <!-- 1. Hero Widescreen Post (16:9) -->
-                <div class="feed-card feed-hero-card aspect-16-9" data-category="video" id="feed-card-hero">
-                    <div class="feed-card-media">
-                        <img src="./assets/project-digital-shift.jpg" alt="Featured Post" id="feed-img-hero" loading="lazy" decoding="async">
-                    </div>
-                    <div class="feed-card-overlay">
-                        <div class="feed-platform-label"><i class="fa-brands fa-youtube"></i> YOUTUBE FEATURED</div>
-                        <h3 class="feed-card-title">Anamorphic Horizons</h3>
-                        <p class="feed-card-desc">A widescreen cinematic exploration of human-machine interfaces and cognitive systems.</p>
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="feed-card-btn">WATCH FILM <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
-                    <div class="edit-card-trigger" data-storage-key="feed_hero_img">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>REPLACE HERO (16:9)</span>
-                    </div>
-                </div>
-
-                <!-- 2. TikTok Vertical Post (9:16) -->
-                <div class="feed-card aspect-9-16" data-category="video" id="feed-card-2">
-                    <div class="feed-card-media">
-                        <img src="./assets/project-content.jpg" alt="TikTok short clip" id="feed-img-2" loading="lazy" decoding="async">
-                    </div>
-                    <div class="feed-card-overlay">
-                        <div class="feed-platform-label"><i class="fa-brands fa-tiktok"></i> TIKTOK SHORT</div>
-                        <h3 class="feed-card-title">Neo-Kathmandu Grid</h3>
-                        <p class="feed-card-desc">Exploring cyberpunk pagodas and atmospheric particle density levels.</p>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="feed-card-btn">WATCH SHORT <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
-                    <div class="edit-card-trigger" data-storage-key="feed_card_2_img">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>REPLACE CLIP (9:16)</span>
-                    </div>
-                </div>
-
-                <!-- 3. Instagram Square Post (1:1) -->
-                <div class="feed-card aspect-1-1" data-category="character" id="feed-card-3">
-                    <div class="feed-card-media">
-                        <img src="./assets/char_archivist.jpg" alt="Instagram Character design" id="feed-img-3" loading="lazy" decoding="async">
-                    </div>
-                    <div class="feed-card-overlay">
-                        <div class="feed-platform-label"><i class="fa-brands fa-instagram"></i> INSTAGRAM PORTRAIT</div>
-                        <h3 class="feed-card-title">The Neural Shaman</h3>
-                        <p class="feed-card-desc">A trait-consistent visual generation render exploring high-contrast rim lighting overlays.</p>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="feed-card-btn">VIEW DETAILS <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
-                    <div class="edit-card-trigger" data-storage-key="feed_card_3_img">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>REPLACE ART (1:1)</span>
-                    </div>
-                </div>
-
-                <!-- 4. Instagram Vertical Story (9:16) -->
-                <div class="feed-card aspect-9-16" data-category="story" id="feed-card-4">
-                    <div class="feed-card-media">
-                        <img src="./assets/char_vespera.jpg" alt="Instagram Story Board" id="feed-img-4" loading="lazy" decoding="async">
-                    </div>
-                    <div class="feed-card-overlay">
-                        <div class="feed-platform-label"><i class="fa-brands fa-instagram"></i> INSTAGRAM STORY</div>
-                        <h3 class="feed-card-title">Vespera Story Modules</h3>
-                        <p class="feed-card-desc">Outlining the narrative structure of the synthetic navigator Vespera.</p>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="feed-card-btn">READ STORY <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
-                    <div class="edit-card-trigger" data-storage-key="feed_card_4_img">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>REPLACE STORY (9:16)</span>
-                    </div>
-                </div>
-
-                <!-- 5. Facebook Landscape (16:9) -->
-                <div class="feed-card aspect-16-9" data-category="image" id="feed-card-5">
-                    <div class="feed-card-media">
-                        <img src="./assets/project-chronos.jpg" alt="Facebook scene render" id="feed-img-5" loading="lazy" decoding="async">
-                    </div>
-                    <div class="feed-card-overlay">
-                        <div class="feed-platform-label"><i class="fa-brands fa-facebook-f"></i> FACEBOOK POST</div>
-                        <h3 class="feed-card-title">Chronos Temporal Loop</h3>
-                        <p class="feed-card-desc">Key visual frames detailing character motions inside the temporal sci-fi loops.</p>
-                        <a href="https://facebook.com/santoshkandel" target="_blank" rel="noopener noreferrer" class="feed-card-btn">VIEW FEED <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
-                    <div class="edit-card-trigger" data-storage-key="feed_card_5_img">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>REPLACE FRAME (16:9)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Social Profile Anchors Dock -->
-            <div class="social-profiles-dock">
-                <a href="https://facebook.com/santoshkandel" target="_blank" rel="noopener noreferrer" class="social-dock-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
-                <a href="https://www.linkedin.com/in/santosh-kandel-63a6b1223/" target="_blank" rel="noopener noreferrer" class="social-dock-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-dock-btn" title="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-dock-btn" title="YouTube"><i class="fa-brands fa-youtube"></i> YouTube</a>
-            </div>
-
-            <!-- Hidden File Input for browser uploader -->
-            <input type="file" id="feed-file-input" style="display:none;" accept="image/*">
-        </div>
-    </section>
-
-    <!-- --- CONTACT SECTION --- -->
-    <section id="contact" class="section reveal-element">
-        <div class="container">
-            <span class="section-tag">08 / TRANSMISSION</span>
-            <h2 class="contact-hero-title">Have an idea?<br><span>Let's build it with AI.</span></h2>
-            <h3 class="contact-substatement">START A PROJECT</h3>
             
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-details-list">
-                        <!-- Location -->
-                        <div class="contact-detail-row">
-                            <span class="contact-meta-label">TERRITORY</span>
-                            <span class="contact-meta-value">Bardiya, Nepal &bull; Remote</span>
-                        </div>
+            <div class="content-grid mt-4">
+                <div class="grid-img-wrapper"><img src="assets/img_ai_creativity.jpg" class="grid-img rounded" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'"></div>
+                <div class="grid-img-wrapper"><img src="assets/img_ai_video.jpg" class="grid-img rounded" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'"></div>
+                <div class="grid-img-wrapper"><img src="assets/img_ai_automation.jpg" class="grid-img rounded" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'"></div>
+            </div>
+        </section>
 
-                        <!-- Email -->
-                        <div class="contact-detail-row" id="email-card" style="cursor: pointer;" title="Click to copy email">
-                            <span class="contact-meta-label">EMAIL TRANSMISSION</span>
-                            <span class="contact-meta-value" id="email-text">Santoshkandel232@gmail.com <i class="fa-solid fa-copy copy-icon"></i></span>
-                        </div>
+        <!-- AI Automation Section -->
+        <section class="section automation" id="automation">
+            <div class="content-block text-center max-w-1000 mx-auto">
+                <span class="label">AI AUTOMATION</span>
+                <h2 class="section-heading">Turn repetitive work into intelligent systems.</h2>
+                <p class="section-sub">I design AI-powered workflows that connect tools, automate repetitive tasks, process information and help businesses move faster.</p>
+                
+                <div class="workflow-diagram">
+                    <div class="wf-node">Trigger</div>
+                    <div class="wf-arrow">&rarr;</div>
+                    <div class="wf-node">Data</div>
+                    <div class="wf-arrow">&rarr;</div>
+                    <div class="wf-node">AI Processing</div>
+                    <div class="wf-arrow">&rarr;</div>
+                    <div class="wf-node">Decision</div>
+                    <div class="wf-arrow">&rarr;</div>
+                    <div class="wf-node">Automation</div>
+                    <div class="wf-arrow">&rarr;</div>
+                    <div class="wf-node highlight">Result</div>
+                </div>
+                
+                <div class="tech-tags mt-4">
+                    <span class="tag">n8n</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">APIs</span>
+                    <span class="tag">Webhooks</span>
+                    <span class="tag">AI Agents</span>
+                    <span class="tag">OpenAI</span>
+                    <span class="tag">Gemini</span>
+                    <span class="tag">Google AI</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Databases</span>
+                    <span class="tag">Cloud</span>
+                </div>
+            </div>
+        </section>
 
-                        <!-- Phone Numbers -->
-                        <div class="contact-detail-row">
-                            <span class="contact-meta-label">COMM CHANNELS</span>
-                            <span class="contact-meta-value">+977 9805192390 (NP)</span>
-                            <span class="contact-meta-value">+974 51856031 (QA)</span>
-                        </div>
+        <!-- Automation Use Cases -->
+        <section class="section use-cases">
+            <div class="content-block">
+                <h3 class="subsection-heading text-center">WHAT CAN BE AUTOMATED?</h3>
+                <div class="use-case-grid mt-4">
+                    <div class="use-case-card">
+                        <h4>Content Automation</h4>
+                        <p>Generate, organize and distribute content.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Lead Automation</h4>
+                        <p>Capture, qualify and route leads automatically.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Customer Support</h4>
+                        <p>AI-assisted responses and workflow routing.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Data Processing</h4>
+                        <p>Collect, transform and organize information.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>AI Agents</h4>
+                        <p>Connect AI reasoning with real-world actions.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Business Workflows</h4>
+                        <p>Remove repetitive manual operations.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Contact Form Card -->
-                <div class="glass-card contact-form-wrapper">
-                    <form id="contactForm" autocomplete="off">
-                        <div class="form-row">
-                            <div class="form-field">
-                                <input type="text" id="form-name" class="luxury-input" placeholder="Your Name" required>
-                                <span class="input-focus-line"></span>
-                            </div>
-                            <div class="form-field">
-                                <input type="email" id="form-email" class="luxury-input" placeholder="Your Email" required>
-                                <span class="input-focus-line"></span>
-                            </div>
+        <!-- Projects -->
+        <section class="section projects" id="projects">
+            <div class="content-block">
+                <h2 class="section-heading text-center">SELECTED WORK</h2>
+                <div class="project-grid mt-4">
+                    
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-chronos.jpg" alt="Chronos" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'">
                         </div>
-
-                        <div class="form-field">
-                            <input type="text" id="form-subject" class="luxury-input" placeholder="Project Vision" required>
-                            <span class="input-focus-line"></span>
+                        <div class="project-info">
+                            <span class="project-cat">AI Content</span>
+                            <h3 class="project-title">Chronos</h3>
+                            <p class="project-desc">A cinematic exploration of temporal loops and character consistency in synthetic film.</p>
+                            <p class="project-tools">AI Video, Editing</p>
                         </div>
-
-                        <div class="form-field">
-                            <textarea id="form-message" class="luxury-input" rows="4" placeholder="Briefly describe the automation system or visual campaign you want to build..." required></textarea>
-                            <span class="input-focus-line"></span>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-chatbot.jpg" alt="AI Agent Chatbot" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'">
                         </div>
+                        <div class="project-info">
+                            <span class="project-cat">AI Automation</span>
+                            <h3 class="project-title">Autonomous Support Agent</h3>
+                            <p class="project-desc">Intelligent AI agent for answering queries and routing tasks.</p>
+                            <p class="project-tools">n8n, OpenAI, APIs</p>
+                        </div>
+                    </div>
 
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            CREATE SOMETHING EXTRAORDINARY <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </button>
-                    </form>
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-python.jpg" alt="Python Pipeline" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-cat">Digital Projects</span>
+                            <h3 class="project-title">Data Processing Pipeline</h3>
+                            <p class="project-desc">Automated script for data collection, transformation, and database management.</p>
+                            <p class="project-tools">Python, Automation</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-digital-shift.jpg" alt="Digital Shift" loading="lazy" onerror="this.src='assets/abstract_3d_composition.jpg'">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-cat">Experimental AI</span>
+                            <h3 class="project-title">The Digital Shift</h3>
+                            <p class="project-desc">Visual narrative exploring the convergence of human consciousness and machine intelligence.</p>
+                            <p class="project-tools">Midjourney, Runway</p>
+                        </div>
+                    </div>
+                    
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- --- FOOTER --- -->
-    <footer>
-        <div class="container">
-            <div class="footer-divider"></div>
-            <div class="footer-grid">
-                <a href="#home" class="footer-logo">
-                    <span>SANTOSH</span>KANDEL
-                    <small style="display:block; font-size:0.6rem; letter-spacing:0.1em; color:var(--text-muted); margin-top:0.4rem; font-family:var(--font-mono);">AI AUTOMATION × AI CONTENT CREATION</small>
-                </a>
-                <p class="footer-copyright">&copy; <span id="footer-year">2026</span> Santosh Kandel. Systems &amp; Visuals built with AI.</p>
-                <div class="footer-social-meta">
-                    <a href="https://www.linkedin.com/in/santosh-kandel-63a6b1223/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-                    <a href="https://facebook.com/santoshkandel" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+        <!-- Featured Project: Digital Nepal -->
+        <section class="section featured-project">
+            <div class="content-block text-center max-w-800 mx-auto">
+                <span class="label">CASE STUDY</span>
+                <h2 class="section-heading">DIGITAL NEPAL</h2>
+                <p class="section-sub">A cinematic exploration of how technology can transform everyday life in Nepal &mdash; from digital government and education to healthcare, agriculture and cashless services.</p>
+                <div class="featured-media mt-4">
+                    <img src="assets/img_ai_creator_hub.jpg" alt="Digital Nepal Concept" class="rounded w-full" loading="lazy" onerror="this.src='assets/abstract_3d_env.jpg'">
                 </div>
             </div>
-        </div>
-    </footer>
+        </section>
 
-    <!-- Back to Top Button -->
-    <div class="back-to-top" id="back-to-top-btn" title="Back to Top">
-        <i class="fa-solid fa-arrow-up"></i>
+        <!-- Process -->
+        <section class="section process" id="process">
+            <div class="content-block max-w-1000 mx-auto">
+                <h2 class="section-heading text-center">HOW I WORK</h2>
+                <div class="process-steps mt-4">
+                    <div class="step">
+                        <span class="step-num">01</span>
+                        <h4>Discover</h4>
+                        <p>Understand the problem, audience and objective.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">02</span>
+                        <h4>Plan</h4>
+                        <p>Design the concept, workflow or creative direction.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">03</span>
+                        <h4>Build</h4>
+                        <p>Create the content, automation or digital system.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">04</span>
+                        <h4>Test</h4>
+                        <p>Check quality, usability, consistency and reliability.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">05</span>
+                        <h4>Optimize</h4>
+                        <p>Improve the system based on results and feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toolkit -->
+        <section class="section toolkit">
+            <div class="content-block max-w-1000 mx-auto">
+                <h3 class="subsection-heading text-center">TOOLKIT</h3>
+                <div class="toolkit-grid mt-4">
+                    <div class="toolkit-category">
+                        <h4>AI</h4>
+                        <ul>
+                            <li>OpenAI</li>
+                            <li>Gemini</li>
+                            <li>Veo</li>
+                            <li>AI image/video tools</li>
+                            <li>AI agents</li>
+                        </ul>
+                    </div>
+                    <div class="toolkit-category">
+                        <h4>Automation</h4>
+                        <ul>
+                            <li>n8n</li>
+                            <li>APIs</li>
+                            <li>Webhooks</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                    <div class="toolkit-category">
+                        <h4>Development</h4>
+                        <ul>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                        </ul>
+                    </div>
+                    <div class="toolkit-category">
+                        <h4>Creative</h4>
+                        <ul>
+                            <li>CapCut</li>
+                            <li>Prompt Engineering</li>
+                            <li>Storyboarding</li>
+                            <li>Video Editing</li>
+                        </ul>
+                    </div>
+                    <div class="toolkit-category">
+                        <h4>Cloud / Infrastructure</h4>
+                        <ul>
+                            <li>GitHub Pages</li>
+                            <li>Cloudflare</li>
+                            <li>Docker</li>
+                            <li>Linux</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Section -->
+        <section class="section brand">
+            <div class="content-block text-center max-w-800 mx-auto">
+                <h2 class="section-heading">WHY SOLO YATRI?</h2>
+                <p class="section-sub">Solo Yatri is a creative journey built around one idea: technology should expand human creativity, not replace it.</p>
+                <div class="brand-principles mt-4">
+                    <div class="principle">
+                        <h4>CREATE WITH PURPOSE</h4>
+                        <p>Build things that communicate something.</p>
+                    </div>
+                    <div class="principle">
+                        <h4>AUTOMATE THE REPETITIVE</h4>
+                        <p>Let systems handle predictable work.</p>
+                    </div>
+                    <div class="principle">
+                        <h4>KEEP LEARNING</h4>
+                        <p>Technology changes. Curiosity stays.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="content-block text-center max-w-600 mx-auto contact-box">
+                <h2 class="section-heading">HAVE AN IDEA?</h2>
+                <p class="section-sub">Let's turn it into something real.</p>
+                <div class="contact-actions mt-4">
+                    <a href="mailto:santoshkandel232@gmail.com" class="btn btn-primary">Start a Project</a>
+                    <a href="mailto:santoshkandel232@gmail.com" class="btn btn-secondary">Email Me</a>
+                </div>
+                
+                <div class="phone-contacts mt-4">
+                    <div class="phone-contact-item">
+                        <a href="tel:+9779805192390" class="phone-link">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>+977 9805192390</span>
+                        </a>
+                        <a href="https://wa.me/9779805192390" target="_blank" aria-label="WhatsApp +977 9805192390" class="wa-link">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="icon-wa"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        </a>
+                    </div>
+                    <div class="phone-contact-item">
+                        <a href="tel:+97451856031" class="phone-link">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>+974 51856031</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="social-links mt-4">
+                    <a href="https://www.linkedin.com/in/santosh-kandel-63a6b1223/" target="_blank" aria-label="LinkedIn" class="social-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100092183860747" target="_blank" aria-label="Facebook" class="social-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@yatridiaries" target="_blank" aria-label="TikTok" class="social-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.66-.4 3.36-1.33 4.74-1.2 1.8-3.1 2.97-5.26 3.12-2.16.14-4.32-.47-6.05-1.74-1.92-1.42-3.1-3.66-3.1-6.05 0-2.31 1.09-4.5 2.94-5.96 1.77-1.38 4.14-1.92 6.32-1.39v4.06c-1.12-.3-2.32-.17-3.32.39-.99.56-1.68 1.54-1.84 2.67-.14 1.13.25 2.29.99 3.16.74.87 1.83 1.35 2.98 1.34 1.25-.01 2.45-.6 3.12-1.64.67-1.04 1.05-2.28 1.04-3.56V.02z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-brand">SOLO YATRI</div>
+                <div class="footer-role">AI Content Creator &times; AI Automation Specialist</div>
+                <div class="footer-links-inline">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#ai-content">AI Content</a>
+                    <a href="#automation">Automation</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-copy">&copy; 2026 Solo Yatri. All rights reserved.</div>
+            </div>
+        </footer>
+        <!-- Chatbot Button -->
+    <div id="chatbot-button" class="chatbot-btn">
+        <div class="chatbot-glow"></div>
+        <img src="assets/chatbot_avatar.jpg" alt="AI Assistant">
     </div>
 
-    <!-- AI Chatbot Launcher Button -->
-    <div class="chatbot-launcher" id="chatbot-launcher" title="Talk to my AI Assistant">
-        <div class="launcher-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-        <div class="launcher-label">ASK AI</div>
-    </div>
-
-    <!-- AI Chatbot Overlay Container -->
-    <div class="chatbot-container" id="chatbot-container">
+    <!-- Chatbot Window -->
+    <div id="chatbot-window" class="chatbot-window hidden">
         <div class="chatbot-header">
-            <div class="chatbot-header-info">
-                <div class="chatbot-status-dot"></div>
-                <div>
-                    <h4 class="chatbot-title">SANTOSH AI</h4>
-                    <span class="chatbot-subtitle">AI Content Creator Assistant</span>
+            <div id="chat-3d-avatar-container" class="chat-header-avatar-container">
+                <img src="assets/chatbot_avatar.jpg" alt="AI Assistant Avatar" id="chat-avatar-fallback" class="chat-header-avatar-img">
+            </div>
+            <div class="chat-header-info">
+                <h4>Solo Yatri AI Assistant</h4>
+                <p>Your Creative AI Companion</p>
+            </div>
+            <button id="chatbot-close">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-message bot">
+                <div class="msg-content">
+                    Hi ðŸ‘‹ Iâ€™m Solo Yatriâ€™s AI Creative Assistant.<br>What would you like to create, automate, or explore today?
                 </div>
             </div>
-            <button id="chatbot-close-btn" class="chatbot-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="chat-quick-actions">
+                <button class="quick-action">âœ¨ AI Content Creation</button>
+                <button class="quick-action">âš™ï¸ AI Automation</button>
+                <button class="quick-action">ðŸŽ¬ AI Video Creation</button>
+                <button class="quick-action">ðŸ’¬ About Solo Yatri</button>
+            </div>
         </div>
-        <div class="chatbot-messages" id="chatbot-messages">
-            <!-- Dynamically populated messages -->
-        </div>
-        <div class="chatbot-input-area">
-            <input type="text" id="chatbot-input" placeholder="Ask about videos, tools, or collabs...">
-            <button id="chatbot-send-btn" class="chatbot-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Ask me anything...">
+            <button id="chat-send">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
         </div>
     </div>
+</main>
 
-    <!-- External Scripts for 3D & Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Script Import -->
-    <script src="./script.js"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
+

@@ -1,1308 +1,469 @@
-/* 
-   ========================================================================
-   SANTOSH KANDEL - AI CONTENT CREATOR PORTFOLIO SCRIPT
-   Core: Three.js Media Studio backdrop, Scroll dolly choreography, 
-         5-Step process triggers, Card 3D tilt, Magnetic cursor.
-   ========================================================================
-*/
+﻿// -------------------------
+// 1. MOBILE NAVIGATION
+// -------------------------
+const mobileBtn = document.getElementById('mobile-menu-btn');
+const navLinks = document.getElementById('nav-links');
 
+mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// -------------------------
+// 2. THREE.JS INITIALIZATION (Subtle Background)
+// -------------------------
+const container = document.getElementById('webgl-container');
+if(container) {
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0c0c0e, 0.02);
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 0, 8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // Subtle Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0x4da6ff, 0.5);
+    dirLight.position.set(5, 5, 5);
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xb400ff, 0.3);
+    fillLight.position.set(-5, -5, 2);
+    scene.add(fillLight);
+
+    // Particles (Dust/Stars)
+    const particlesGeo = new THREE.BufferGeometry();
+    const particlesCount = 800;
+    const posArray = new Float32Array(particlesCount * 3);
+    for(let i = 0; i < particlesCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 40; 
+        posArray[i+1] = (Math.random() - 0.5) * 40; 
+        posArray[i+2] = (Math.random() - 0.5) * 30 - 10;
+    }
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particlesMat = new THREE.PointsMaterial({ 
+        size: 0.03, 
+        color: 0xffffff, 
+        transparent: true, 
+        opacity: 0.2, 
+        blending: THREE.AdditiveBlending 
+    });
+    const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particlesMesh);
+
+    // Minimal floating geometry
+    const geomGroup = new THREE.Group();
+    scene.add(geomGroup);
+    
+    const mat = new THREE.MeshStandardMaterial({ 
+        color: 0x222222, 
+        metalness: 0.8, 
+        roughness: 0.2, 
+        transparent: true, 
+        opacity: 0.15,
+        wireframe: true
+    });
+    
+    for(let i=0; i<3; i++) {
+        const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(Math.random() * 2 + 1, 0), mat);
+        mesh.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 15, -10 - Math.random() * 5);
+        mesh.userData = {
+            rx: (Math.random() - 0.5) * 0.01,
+            ry: (Math.random() - 0.5) * 0.01
+        };
+        geomGroup.add(mesh);
+    }
+
+    // Interaction
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    const windowHalfX = window.innerWidth / 2;
+    const windowHalfY = window.innerHeight / 2;
+
+    document.addEventListener('mousemove', (event) => {
+        mouseX = (event.clientX - windowHalfX) * 0.0005;
+        mouseY = (event.clientY - windowHalfY) * 0.0005;
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+        requestAnimationFrame(animate);
+        const time = clock.getElapsedTime();
+
+        targetX = mouseX * 2;
+        targetY = mouseY * 2;
+        camera.position.x += (targetX - camera.position.x) * 0.05;
+        camera.position.y += (-targetY - camera.position.y) * 0.05;
+
+        particlesMesh.rotation.y = time * 0.01;
+        particlesMesh.rotation.x = time * 0.005;
+        
+        geomGroup.children.forEach(child => {
+            child.rotation.x += child.userData.rx;
+            child.rotation.y += child.userData.ry;
+        });
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+}
+
+// -------------------------
+// 3. GSAP ANIMATIONS
+// -------------------------
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Subtle fade-up for section contents
+    const animatedElements = document.querySelectorAll('.section-heading, .section-sub, .cap-card, .use-case-card, .project-card, .step, .contact-box');
+    
+    animatedElements.forEach(el => {
+        gsap.fromTo(el, 
+            { y: 40, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
+    });
+}
+
+// -------------------------
+// 4. CHATBOT LOGIC
+// -------------------------
 document.addEventListener('DOMContentLoaded', () => {
+    const chatBtn = document.getElementById('chatbot-button');
+    const chatWindow = document.getElementById('chatbot-window');
+    const chatClose = document.getElementById('chatbot-close');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const chatBody = document.getElementById('chatbot-body');
+    const quickActions = document.querySelectorAll('.quick-action');
 
-    // --- GLOBAL CONFIG & STATE ---
-    const isMobile = window.innerWidth <= 1024;
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Toggle chat
+    if (chatBtn && chatWindow) {
+        chatBtn.addEventListener('click', () => {
+            chatWindow.classList.toggle('hidden');
+            if (!chatWindow.classList.contains('hidden') && typeof init3DAvatar === 'function') init3DAvatar();
+        });
 
-    // WebGL Camera and Core parameters that ScrollTrigger will interpolate
-    const sceneState = {
-        camX: isMobile ? 0 : 3.2, 
-        camY: 0, 
-        camZ: 8.5,
-        camRotX: 0, camRotY: 0,
-        coreX: isMobile ? 0 : 3.2, coreY: 0, coreZ: 0,
-        coreEnergy: 1.0,                   
-        coreRotSpeed: 0.6,
-        nodesOpacity: 0.8,
-        archOpacity: 0.7
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.add('hidden');
+        });
+    }
+
+    // Handle sending messages
+    const addMessage = (text, sender = 'user') => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-message ' + sender;
+        msgDiv.innerHTML = '<div class="msg-content">' + text + '</div>';
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
     };
 
-    // --- 1. IMMEDIATE BOOT SYSTEM ---
-    document.body.classList.remove('cinematic-intro-active');
-    initScrollAnimations();
-
-    // Defer heavy WebGL calculations to requestIdleCallback to keep initial load instant
-    if (window.requestIdleCallback) {
-        window.requestIdleCallback(() => {
-            initHero3D();
-        });
-    } else {
-        setTimeout(() => {
-            initHero3D();
-        }, 50);
-    }
-
-    function initLoader(callback) { if (callback) callback(); }
-    function runCinematicIntro() {}
-    function updateIntroWord() {}
-
-    // --- 3. AUTO-HIDE HEADER ON SCROLL DIRECTION ---
-    let lastScrollTop = 0;
-    const header = document.getElementById('header');
-    
-    if (header) {
-        window.addEventListener('scroll', () => {
-            const st = window.pageYOffset || document.documentElement.scrollTop;
-            if (st > lastScrollTop && st > 150) {
-                // Scroll down - hide nav
-                header.classList.add('header-hidden');
-            } else {
-                // Scroll up - show nav
-                header.classList.remove('header-hidden');
-            }
-            lastScrollTop = st <= 0 ? 0 : st;
-        });
-    }
-
-    // Hamburger menu toggle
-    const hamburger = document.getElementById('hamburger-menu');
-    const navMenu = document.getElementById('nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    if (hamburger && navMenu) {
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-    }
-
-    // Nav active highlights on scroll
-    const sections = document.querySelectorAll('section');
-    window.addEventListener('scroll', () => {
-        let currentSectionId = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 140;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    const scrollDown = document.getElementById('scroll-to-about');
-    if (scrollDown) {
-        scrollDown.addEventListener('click', () => {
-            const contentSection = document.getElementById('content');
-            if (contentSection) {
-                contentSection.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    }
-
-    // --- 4. COPY EMAIL SHORTCUT ---
-    const emailCard = document.getElementById('email-card');
-    const emailText = document.getElementById('email-text');
-
-    if (emailCard && emailText) {
-        emailCard.addEventListener('click', () => {
-            const email = "Santoshkandel232@gmail.com";
-            navigator.clipboard.writeText(email).then(() => {
-                showToast('Email address copied to clipboard!');
-            }).catch(err => {
-                console.error('Could not copy email: ', err);
-            });
-        });
-    }
-
-    function showToast(message) {
-        const existingToast = document.querySelector('.toast-notification');
-        if (existingToast) {
-            existingToast.remove();
-        }
-
-        const toast = document.createElement('div');
-        toast.className = 'toast-notification';
-        toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
-
-        Object.assign(toast.style, {
-            position: 'fixed',
-            bottom: '2.5rem',
-            left: '50%',
-            transform: 'translateX(-50%) translateY(20px)',
-            background: 'var(--glass-bg)',
-            border: '1px solid var(--accent-teal)',
-            color: 'var(--text-primary)',
-            padding: '0.8rem 1.8rem',
-            borderRadius: '4px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 210, 255, 0.15)',
-            zIndex: '99999',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.8rem',
-            opacity: '0',
-            transition: 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease',
-            backdropFilter: 'blur(10px)',
-            fontSize: '0.85rem',
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            fontWeight: '600'
-        });
-
-        document.body.appendChild(toast);
-
-        const icon = toast.querySelector('i');
-        if (icon) icon.style.color = 'var(--accent-teal)';
-
-        setTimeout(() => {
-            toast.style.opacity = '1';
-            toast.style.transform = 'translateX(-50%) translateY(0)';
-        }, 50);
-
-        setTimeout(() => {
-            toast.style.opacity = '0';
-            toast.style.transform = 'translateX(-50%) translateY(20px)';
-            setTimeout(() => toast.remove(), 400);
-        }, 2800);
-    }
-
-    // --- 5. UNIFIED PREMIUM THREE.JS 3D BACKDROP (CREATIVE STUDIO) ---
-    let threeEngineActive = false;
-
-    function initHero3D() {
-        const canvas = document.getElementById('canvas-3d');
-        if (!canvas) return;
-
-        function hasWebGL() {
-            try {
-                const c = document.createElement('canvas');
-                return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
-            } catch (e) {
-                return false;
-            }
-        }
-
-        if (!hasWebGL()) {
-            const fallback = document.querySelector('.avatar-wrapper');
-            if (fallback) fallback.style.display = 'block';
-            return;
-        }
-
-        const scene = new THREE.Scene();
-        
-        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0, sceneState.camZ);
-        scene.add(camera);
-
-        const renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance"
-        });
-        
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.2 : 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-
-        // Cinematic lighting
-        const ambientLight = new THREE.AmbientLight(0x050608, 2.0);
-        scene.add(ambientLight);
-
-        // Core glowing energy point light
-        const coreLight = new THREE.PointLight(0xffb000, 5.0, 18);
-        scene.add(coreLight);
- 
-        // Rim light
-        const rimLight = new THREE.DirectionalLight(0xffffff, 2.5);
-        rimLight.position.set(6, 6, 3);
-        scene.add(rimLight);
- 
-        const worldGroup = new THREE.Group();
-        scene.add(worldGroup);
- 
-        const coreGroup = new THREE.Group();
-        worldGroup.add(coreGroup);
- 
-        // Layer 1: Glowing energy nucleus
-        const coreEnergyGeo = new THREE.SphereGeometry(0.35, 32, 32);
-        const coreEnergyMat = new THREE.MeshBasicMaterial({
-            color: 0xffb000,
-            transparent: true,
-            opacity: 0.95
-        });
-        const coreEnergyMesh = new THREE.Mesh(coreEnergyGeo, coreEnergyMat);
-        coreGroup.add(coreEnergyMesh);
-
-        // Layer 2: Refractive outer glass shell
-        const shellGeo = new THREE.DodecahedronGeometry(1.25, 0);
-        const shellMat = new THREE.MeshPhysicalMaterial({
-            color: 0xffffff,
-            emissive: 0x8c7bff,
-            emissiveIntensity: 0.18,
-            transparent: true,
-            opacity: 0.25,
-            roughness: 0.06,
-            metalness: 0.15,
-            transmission: 0.9,     // Glass transparency
-            thickness: 1.4,        // Physical glass refraction
-            ior: 1.52,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.08,
-            flatShading: true
-        });
-        const shellMesh = new THREE.Mesh(shellGeo, shellMat);
-        coreGroup.add(shellMesh);
-
-        const shellWireMat = new THREE.MeshBasicMaterial({
-            color: 0x8c7bff,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.22
-        });
-        const shellWireMesh = new THREE.Mesh(shellGeo, shellWireMat);
-        coreGroup.add(shellWireMesh);
-
-        // Layer 3: Concentric mechanical orbital rings
-        const ringsGroup = new THREE.Group();
-        coreGroup.add(ringsGroup);
-
-        const ring1Geo = new THREE.TorusGeometry(1.9, 0.016, 8, 80);
-        const ring1Mat = new THREE.MeshPhysicalMaterial({ color: 0x00d2ff, metalness: 0.95, roughness: 0.1, transparent: true });
-        const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-        ringsGroup.add(ring1);
-
-        const ring2Geo = new THREE.TorusGeometry(2.3, 0.012, 6, 80);
-        const ring2Mat = new THREE.MeshPhysicalMaterial({ color: 0x8c7bff, metalness: 0.95, roughness: 0.1, transparent: true });
-        const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-        ring2.rotation.x = Math.PI / 2.3;
-        ringsGroup.add(ring2);
-
-        const ring3Geo = new THREE.TorusGeometry(2.7, 0.01, 6, 80);
-        const ring3Mat = new THREE.MeshPhysicalMaterial({ color: 0x00d2ff, metalness: 0.95, roughness: 0.1, transparent: true });
-        const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
-        ring3.rotation.y = Math.PI / 3;
-        ringsGroup.add(ring3);
-
-        // Layer 4: Floating screen panels (Imagination fragments)
-        const panelGeo = new THREE.PlaneGeometry(1.6, 1.0); // 16:10 aspect
-        const panelPositions = [
-            new THREE.Vector3(-2.8, 1.3, 2.0),
-            new THREE.Vector3(2.8, -1.1, -1.0),
-            new THREE.Vector3(-3.2, -1.4, -4.0),
-            new THREE.Vector3(3.2, 1.4, -6.0)
-        ];
-        const panels = [];
-        window.threePanels = panels; // Attach globally for progressive texture loading
-
-        for (let i = 0; i < 4; i++) {
-            const panelMat = new THREE.MeshBasicMaterial({
-                color: 0x050608,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.15
-            });
-            const panel = new THREE.Mesh(panelGeo, panelMat);
-            panel.position.copy(panelPositions[i]);
-            panel.rotation.y = (Math.random() - 0.5) * 0.4;
-            panel.rotation.x = (Math.random() - 0.5) * 0.2;
-            coreGroup.add(panel);
-            panels.push(panel);
-
-            // Connect panels to core with fine lines
-            const linePoints = [new THREE.Vector3(0, 0, 0), panelPositions[i]];
-            const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
-            const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({
-                color: 0x00d2ff,
-                transparent: true,
-                opacity: 0.12
-            }));
-            coreGroup.add(line);
-        }
-
-        // 3D progressive texture loading disabled for performance since panels are hidden
-        /*
-        setTimeout(() => {
-            const textureLoader = new THREE.TextureLoader();
-            const texturePaths = [
-                './assets/project-chatbot.jpg',
-                './assets/project-content.jpg',
-                'C:/Users/DELL/.gemini/antigravity/brain/41173b6d-548e-4eca-af1c-f756f0fd642e/project_chronos_new_1787410464862.jpg',
-                './assets/project-web.jpg'
-            ];
-
-            texturePaths.forEach((path, idx) => {
-                textureLoader.load(path, (texture) => {
-                    if (window.threePanels && window.threePanels[idx]) {
-                        const mat = window.threePanels[idx].material;
-                        mat.map = texture;
-                        mat.color.setHex(0xffffff);
-                        gsap.to(mat, {
-                            opacity: 0.65,
-                            duration: 1.2,
-                            ease: "power2.out",
-                            onStart: () => {
-                                mat.needsUpdate = true;
-                            }
-                        });
-                    }
-                });
-            });
-        }, 1500);
-        */
-
-        // Layer 5: Glowing neural node cluster
-        const neuralNodeCount = isMobile ? 8 : 16;
-        const neuralNodes = [];
-        const neuralNodeGroup = new THREE.Group();
-        coreGroup.add(neuralNodeGroup);
-
-        const nodeGeo = new THREE.SphereGeometry(0.045, 8, 8);
-        const nodeMat = new THREE.MeshBasicMaterial({ color: 0x00d2ff });
-
-        for (let i = 0; i < neuralNodeCount; i++) {
-            const node = new THREE.Mesh(nodeGeo, nodeMat);
-            const theta = Math.random() * Math.PI * 2;
-            const phi = Math.acos((Math.random() * 2) - 1);
-            const dist = 3.1 + Math.random() * 1.5;
-
-            node.position.set(
-                dist * Math.sin(phi) * Math.cos(theta),
-                dist * Math.sin(phi) * Math.sin(theta),
-                dist * Math.cos(phi)
-            );
-            neuralNodeGroup.add(node);
-            neuralNodes.push(node);
-        }
-
-        // Connect nodes to center
-        const lineMat = new THREE.LineBasicMaterial({
-            color: 0x8c7bff,
-            transparent: true,
-            opacity: 0.08
-        });
-        neuralNodes.forEach(node => {
-            const points = [new THREE.Vector3(0, 0, 0), node.position];
-            const lGeo = new THREE.BufferGeometry().setFromPoints(points);
-            const line = new THREE.Line(lGeo, lineMat);
-            coreGroup.add(line);
-        });
-
-        // Layer 6: Atmospheric dust particles
-        const dustCount = isMobile ? 80 : 250;
-        const dustGeo = new THREE.BufferGeometry();
-        const dustPositions = new Float32Array(dustCount * 3);
-
-        for (let i = 0; i < dustCount; i++) {
-            dustPositions[i * 3] = (Math.random() - 0.5) * 22;
-            dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 16;
-            dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 1;
-        }
-
-        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
-        const dustMat = new THREE.PointsMaterial({
-            color: 0xffb000,
-            size: 0.055,
-            transparent: true,
-            opacity: 0.35
-        });
-        const dustCloud = new THREE.Points(dustGeo, dustMat);
-        scene.add(dustCloud);
-
-        // Layer 7: Architectural Platform Grid
-        const gridGroup = new THREE.Group();
-        worldGroup.add(gridGroup);
-
-        const platformGrid = new THREE.GridHelper(80, 20, 0xffb000, 0x030305);
-        platformGrid.position.y = -5.0;
-        platformGrid.material.transparent = true;
-        platformGrid.material.opacity = 0.02;
-        gridGroup.add(platformGrid);
-
-        // Torus Gateways
-        const gateGeo = new THREE.TorusGeometry(12, 0.025, 6, 64);
-        const gateMat = new THREE.MeshBasicMaterial({ color: 0xffb000, transparent: true, opacity: 0.08 });
-        for (let i = 0; i < 4; i++) {
-            const gate = new THREE.Mesh(gateGeo, gateMat);
-            gate.position.set(0, 0, 16 - i * 15);
-            gridGroup.add(gate);
-        }
-
-        // Hide heavy 3D structures to keep scene minimalist & clean (dust & ambient light only)
-        coreGroup.visible = false;
-        gridGroup.visible = false;
-
-        // --- GSAP SCROLL-TRIGGER CHOREOGRAPHY ---
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-
-            const scrollTimeline = gsap.timeline({
-                scrollTrigger: {
-                    trigger: "body",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1.2
-                }
-            });
-
-            // Hero -> Content
-            scrollTimeline.to(sceneState, {
-                camX: isMobile ? 0 : 1.2, camY: 0.3, camZ: 7.0,
-                coreX: isMobile ? 0 : 1.8, coreY: 0.1, coreZ: -1.0,
-                coreRotSpeed: 1.3,
-                duration: 1,
-                ease: "none"
-            })
-            // Content -> Videos
-            .to(sceneState, {
-                camX: isMobile ? 0 : -1.8, camY: -0.4, camZ: 4.5,
-                coreX: isMobile ? 0 : -2.4, coreY: -0.2, coreZ: 1.0,
-                coreRotSpeed: 2.0,
-                duration: 1,
-                ease: "none"
-            })
-            // Videos -> Characters
-            .to(sceneState, {
-                camX: isMobile ? 0 : 2.0, camY: 0.6, camZ: 9.0,
-                coreX: isMobile ? 0 : 2.8, coreY: 0.3, coreZ: -0.5,
-                coreRotSpeed: 1.0,
-                duration: 1,
-                ease: "none"
-            })
-            // Characters -> About/Contact
-            .to(sceneState, {
-                camX: 0, camY: 0, camZ: 14.0,
-                coreX: 0, coreY: 0, coreZ: 0,
-                coreRotSpeed: 0.4,
-                duration: 1,
-                ease: "none"
-            });
-        }
-
-        // --- MOUSE PARALLAX ---
-        let mouseX = 0, mouseY = 0;
-        let targetX = 0, targetY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = (e.clientX / window.innerWidth) - 0.5;
-            mouseY = (e.clientY / window.innerHeight) - 0.5;
-        });
-
-        // Resize Canvas Handler
-        function resizeScene() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-        window.addEventListener('resize', resizeScene);
-
-        // IntersectionObserver Throttling
-        const obs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                threeEngineActive = entry.isIntersecting;
-            });
-        }, { threshold: 0.02 });
-        obs.observe(document.body);
-
-        // Project Hologram labels from 3D to screen coordinates
-        const labels = [
-            { id: 'holo-label-status', obj: coreEnergyMesh, ox: 1.4, oy: 0.3 },
-            { id: 'holo-label-network', obj: ring1, ox: -2.0, oy: -0.6 },
-            { id: 'holo-label-engine', obj: ring2, ox: 2.0, oy: 0.5 },
-            { id: 'holo-label-core', obj: ring3, ox: -2.2, oy: 1.0 },
-            { id: 'holo-label-ambient', obj: shellMesh, ox: 0, oy: -1.6 }
-        ];
-
-        const tempV = new THREE.Vector3();
-        function updateLabels() {
-            return; // Hologram labels deactivated in premium layout
-        }
-
-        // --- ANIMATION RENDERING LOOP ---
-        const clock = new THREE.Clock();
-
-        function renderScene() {
-            if (!threeEngineActive) {
-                requestAnimationFrame(renderScene);
-                return;
-            }
-
-            const elapsedTime = clock.getElapsedTime();
-
-            if (!isReducedMotion) {
-                const rotMult = sceneState.coreRotSpeed;
-                
-                // Heartbeat glow core scale
-                const pulse = 1.0 + Math.sin(elapsedTime * 2.6) * 0.05 * sceneState.coreEnergy;
-                coreEnergyMesh.scale.set(pulse, pulse, pulse);
-                coreLight.intensity = (5 + Math.sin(elapsedTime * 4.2) * 1.5) * sceneState.coreEnergy;
-
-                // Rotate physical glass shell
-                shellMesh.rotation.y = elapsedTime * 0.05 * rotMult;
-                shellMesh.rotation.x = elapsedTime * 0.02 * rotMult;
-                shellWireMesh.rotation.y = elapsedTime * 0.05 * rotMult;
-                shellWireMesh.rotation.x = elapsedTime * 0.02 * rotMult;
-                
-                shellMesh.material.opacity = 0.25 * sceneState.coreEnergy;
-                shellWireMesh.material.opacity = 0.22 * sceneState.coreEnergy;
-
-                // Rotate mechanical rings
-                ring1.rotation.z = elapsedTime * 0.1 * rotMult;
-                ring2.rotation.z = -elapsedTime * 0.14 * rotMult;
-                ring3.rotation.z = elapsedTime * 0.18 * rotMult;
-
-                // Animate floating panels (subtle drift)
-                panels.forEach((p, idx) => {
-                    p.position.y = panelPositions[idx].y + Math.sin(elapsedTime + idx) * 0.08;
-                    p.rotation.y += Math.sin(elapsedTime * 0.5 + idx) * 0.0003;
-                });
-
-                // Neural node rotation
-                neuralNodeGroup.rotation.y = elapsedTime * 0.03 * rotMult;
-
-                // Dust cloud drift
-                dustCloud.rotation.y = elapsedTime * 0.008;
-
-                // Grids
-                platformGrid.material.opacity = 0.02 * sceneState.archOpacity;
-                gateMat.opacity = 0.08 * sceneState.archOpacity;
-            }
-
-            // Mouse parallax pan
-            const lerpFactor = isReducedMotion ? 1.0 : 0.07;
-            targetX += (mouseX * 0.7 - targetX) * lerpFactor;
-            targetY += (mouseY * 0.7 - targetY) * lerpFactor;
-
-            // Camera movement path coordinates mapping
-            const finalCamX = sceneState.camX + targetX * 1.2;
-            const finalCamY = sceneState.camY - targetY * 1.2;
-            camera.position.x += (finalCamX - camera.position.x) * lerpFactor;
-            camera.position.y += (finalCamY - camera.position.y) * lerpFactor;
-            camera.position.z += (sceneState.camZ - camera.position.z) * lerpFactor;
-
-            camera.rotation.x += ((sceneState.camRotX - targetY * 0.05) - camera.rotation.x) * lerpFactor;
-            camera.rotation.y += ((sceneState.camRotY + targetX * 0.05) - camera.rotation.y) * lerpFactor;
-
-            coreGroup.position.x += (sceneState.coreX - coreGroup.position.x) * lerpFactor;
-            coreGroup.position.y += (sceneState.coreY - coreGroup.position.y) * lerpFactor;
-            coreGroup.position.z += (sceneState.coreZ - coreGroup.position.z) * lerpFactor;
-
-            updateLabels();
-
-            renderer.render(scene, camera);
-            requestAnimationFrame(renderScene);
-        }
-
-        renderScene();
-    }
-
-    // --- 6. SCROLL-ACTIVATED PROCESS TIMELINE (5 STEPS) ---
-    initProcessTimeline();
-
-    function initProcessTimeline() {
-        const processTrack = document.getElementById('process');
-        const steps = document.querySelectorAll('.process-step-node');
-        const processBar = document.getElementById('process-bar');
-
-        if (!processTrack || !steps.length || !processBar) return;
-
-        window.addEventListener('scroll', () => {
-            const rect = processTrack.getBoundingClientRect();
-            const viewHeight = window.innerHeight;
+    const handleSend = () => {
+        const val = chatInput.value.trim();
+        if (val) {
+            addMessage(val, 'user');
+            chatInput.value = '';
             
-            const startScrollY = viewHeight * 0.8;
-            const totalScrollableDistance = rect.height + viewHeight * 0.3;
-            const currentScrollProgress = startScrollY - rect.top;
-
-            const progress = Math.min(Math.max(currentScrollProgress / totalScrollableDistance, 0), 1);
-            
-            if (window.innerWidth > 768) {
-                processBar.style.width = (progress * 100) + "%";
-            }
-
-            // Stagger node triggers sequentially (5 steps)
-            const activeStepCount = Math.floor(progress * 6.0);
-            steps.forEach((step, idx) => {
-                if (idx < activeStepCount) {
-                    step.classList.add('active');
-                } else {
-                    step.classList.remove('active');
-                }
-            });
-        });
-    }
-
-    // --- 7. MOVIE POSTER CARDS TILT & IMAGE PARALLAX ---
-    initProjectMediaParallax();
-
-    function initProjectMediaParallax() {
-        if (window.matchMedia('(hover: none)').matches || isReducedMotion) return;
-
-        const cards = document.querySelectorAll('.project-card-wrapper');
-        cards.forEach(card => {
-            const inner = card.querySelector('.project-card-inner');
-            const img = card.querySelector('.project-media-wrapper img');
-
-            if (!inner || !img) return;
-
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-                const maxTilt = 8;
-                const rotX = -y * maxTilt;
-                const rotY = x * maxTilt;
-
-                inner.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
-                
-                // Image parallax
-                const imgOffset = 18;
-                const moveX = -x * imgOffset;
-                const moveY = -y * imgOffset;
-                img.style.transform = `scale(1.05) translate3d(${moveX}px, ${moveY}px, 0)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                inner.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-                img.style.transform = `scale(1) translate3d(0, 0, 0)`;
-            });
-        });
-    }
-
-    // --- 8. GSAP SCROLL-TRIGGER SECTION REVEALS ---
-    function initScrollAnimations() {
-        if (isReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Section tags and headers
-        const headings = document.querySelectorAll('.section-tag, .section-title, .section-subtitle');
-        headings.forEach(heading => {
-            gsap.from(heading, {
-                scrollTrigger: {
-                    trigger: heading,
-                    start: 'top 92%',
-                    toggleActions: 'play none none none'
-                },
-                opacity: 0,
-                y: 25,
-                duration: 0.8,
-                ease: 'power2.out'
-            });
-        });
-
-        // Automation cards grid reveal
-        gsap.from('.automation-card', {
-            scrollTrigger: {
-                trigger: '.automation-grid',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 40,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-
-        // Content format cards grid reveal
-        gsap.from('.content-format-card', {
-            scrollTrigger: {
-                trigger: '.content-showcase-grid',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 40,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-
-        // Movie poster cards stagger reveal
-        gsap.from('.project-card-wrapper', {
-            scrollTrigger: {
-                trigger: '.projects-grid',
-                start: 'top 80%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 60,
-            duration: 1.0,
-            stagger: 0.16,
-            ease: 'power3.out'
-        });
-
-        // Character cards stagger
-        gsap.from('.character-card', {
-            scrollTrigger: {
-                trigger: '.character-grid',
-                start: 'top 80%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 50,
-            duration: 0.9,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-
-        // Asymmetric image gallery grid
-        gsap.from('.visuals-masonry-item', {
-            scrollTrigger: {
-                trigger: '.visuals-masonry-grid',
-                start: 'top 80%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            scale: 0.96,
-            y: 40,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-
-        // About cards
-        gsap.from('.focus-item', {
-            scrollTrigger: {
-                trigger: '.about-focus-grid',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-
-        // Toolkit grid reveal
-        gsap.from('.toolkit-card', {
-            scrollTrigger: {
-                trigger: '.toolkit-grid',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 40,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power2.out'
-        });
-
-        // Social links block reveal
-        gsap.from('.social-block-link', {
-            scrollTrigger: {
-                trigger: '.social-links-container',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 30,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power2.out'
-        });
-
-        // Contact info rows
-        gsap.from('.contact-detail-row', {
-            scrollTrigger: {
-                trigger: '.contact-details-list',
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            x: -30,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power2.out'
-        });
-    }
-
-    // --- 9. CUSTOM CURSOR TRAIL SYSTEM ---
-    initCustomCursor();
-
-    function initCustomCursor() {
-        if (window.matchMedia('(hover: none)').matches) return;
-
-        const dot = document.getElementById('custom-cursor-dot');
-        const ring = document.getElementById('custom-cursor-ring');
-        if (!dot || !ring) return;
-
-        let mouseX = -100, mouseY = -100;
-        let ringX = -100, ringY = -100;
-        let hasMoved = false;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            if (!hasMoved) {
-                dot.style.opacity = '1';
-                ring.style.opacity = '1';
-                hasMoved = true;
-            }
-
-            dot.style.left = mouseX + 'px';
-            dot.style.top = mouseY + 'px';
-        });
-
-        function animateCursorRing() {
-            const lerpFactor = isReducedMotion ? 1.0 : 0.12;
-            ringX += (mouseX - ringX) * lerpFactor;
-            ringY += (mouseY - ringY) * lerpFactor;
-
-            ring.style.left = ringX + 'px';
-            ring.style.top = ringY + 'px';
-
-            requestAnimationFrame(animateCursorRing);
-        }
-        animateCursorRing();
-
-        // Hover expansions
-        const hoverTargets = document.querySelectorAll('a, button, .project-card-inner, .filter-btn, .social-block-link, .visuals-masonry-item, .character-card, .content-format-card');
-        hoverTargets.forEach(target => {
-            target.addEventListener('mouseenter', () => {
-                document.body.classList.add('cursor-hover');
-            });
-            target.addEventListener('mouseleave', () => {
-                document.body.classList.remove('cursor-hover');
-            });
-        });
-
-        document.addEventListener('mouseleave', () => {
-            dot.style.opacity = '0';
-            ring.style.opacity = '0';
-            hasMoved = false;
-        });
-    }
-
-    // --- 10. CONTACT FORM TRANSMISSION ---
-    const contactForm = document.getElementById('contactForm');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const nameInput = document.getElementById('form-name');
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalHTML = submitBtn.innerHTML;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = 'TRANSMITTING_SECURE_LINK <i class="fa-solid fa-spinner fa-spin" style="margin-left: 0.5rem;"></i>';
-
+            // Simulated AI Response (Placeholder for future API)
             setTimeout(() => {
-                showToast(`TRANSMISSION SUCCESSFUL. Thank you, ${nameInput.value}!`);
-                contactForm.reset();
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalHTML;
-            }, 1200);
-        });
-    }
-
-    // --- 11. BACK TO TOP BUTTON ---
-    const backToTopBtn = document.getElementById('back-to-top-btn');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 400) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
-    });
-
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    }
-
-    // --- 12. CREATIVE BROADCAST FEED WORKSPACE ---
-    initBroadcastFeed();
-
-    function initBroadcastFeed() {
-        const editToggle = document.getElementById('feed-edit-toggle');
-        const feedGrid = document.getElementById('social-feed-grid');
-        const fileInput = document.getElementById('feed-file-input');
-        const cardTriggers = document.querySelectorAll('.edit-card-trigger');
-
-        if (!feedGrid || !editToggle || !fileInput) return;
-
-        let activeStorageKey = null;
-        let activeImgElement = null;
-
-        // Toggle edit uploader overlays
-        editToggle.addEventListener('click', () => {
-            const isActive = feedGrid.classList.toggle('feed-edit-active');
-            editToggle.classList.toggle('active', isActive);
-            editToggle.querySelector('span').textContent = isActive ? 'EDIT_MODE: ON' : 'EDIT_MODE: OFF';
-            showToast(isActive ? 'EDIT MODE ENABLED. CLICK ANY CARD COVER TO REPLACE VISUAL.' : 'EDIT MODE DISABLED.');
-        });
-
-        // Trigger file input click when click overlay
-        cardTriggers.forEach(trigger => {
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                activeStorageKey = trigger.getAttribute('data-storage-key');
-                
-                // Find parent card's image
-                const card = trigger.closest('.feed-card');
-                if (card) {
-                    activeImgElement = card.querySelector('.feed-card-media img');
-                }
-                fileInput.click();
-            });
-        });
-
-        // Handle image loading and local storage mapping
-        fileInput.addEventListener('change', () => {
-            const file = fileInput.files[0];
-            if (file && activeStorageKey && activeImgElement) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const base64Data = e.target.result;
-                    
-                    // Save in local storage
-                    localStorage.setItem(activeStorageKey, base64Data);
-                    
-                    // Update visual source
-                    activeImgElement.src = base64Data;
-                    
-                    showToast('ASSET UPLOADED AND PERSISTED SUCCESSFULLY!');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Load persisted assets on boot
-        const persistedKeys = [
-            { key: 'feed_hero_img', id: 'feed-img-hero' },
-            { key: 'feed_card_2_img', id: 'feed-img-2' },
-            { key: 'feed_card_3_img', id: 'feed-img-3' },
-            { key: 'feed_card_4_img', id: 'feed-img-4' },
-            { key: 'feed_card_5_img', id: 'feed-img-5' }
-        ];
-
-        persistedKeys.forEach(item => {
-            const data = localStorage.getItem(item.key);
-            if (data) {
-                const img = document.getElementById(item.id);
-                if (img) img.src = data;
-            }
-        });
-
-        // Filter bar triggers
-        const filterButtons = document.querySelectorAll('.social-filter-btn');
-        const feedCards = document.querySelectorAll('.feed-card');
-
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filterVal = btn.getAttribute('data-social-filter');
-
-                feedCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    
-                    if (filterVal === 'all' || category === filterVal) {
-                        card.style.display = 'flex';
-                        gsap.to(card, {
-                            opacity: 1,
-                            scale: 1,
-                            duration: 0.4,
-                            ease: "power2.out"
-                        });
-                    } else {
-                        gsap.to(card, {
-                            opacity: 0,
-                            scale: 0.95,
-                            duration: 0.3,
-                            ease: "power2.in",
-                            onComplete: () => {
-                                card.style.display = 'none';
-                            }
-                        });
-                    }
-                });
-            });
-        });
-
-        // Magnetic cursor expanders for uploader cards
-        const hoverTargets = document.querySelectorAll('.edit-card-trigger, .social-dock-btn, .social-filter-btn');
-        hoverTargets.forEach(target => {
-            target.addEventListener('mouseenter', () => {
-                document.body.classList.add('cursor-hover');
-            });
-            target.addEventListener('mouseleave', () => {
-                document.body.classList.remove('cursor-hover');
-            });
-        });
-    }
-
-    // --- 13. SANTOSH AI CHATBOT WORKSPACE ---
-    initSantoshAI();
-
-    function initSantoshAI() {
-        const launcher = document.getElementById('chatbot-launcher');
-        const container = document.getElementById('chatbot-container');
-        const closeBtn = document.getElementById('chatbot-close-btn');
-        const sendBtn = document.getElementById('chatbot-send-btn');
-        const inputField = document.getElementById('chatbot-input');
-        const messagesArea = document.getElementById('chatbot-messages');
-
-        if (!launcher || !container || !closeBtn || !sendBtn || !inputField || !messagesArea) return;
-
-        let chatInitialized = false;
-
-        // Toggle open / close
-        launcher.addEventListener('click', () => {
-            const isOpen = container.classList.toggle('open');
-            if (isOpen && !chatInitialized) {
-                sendWelcomeMessage();
-                chatInitialized = true;
-            }
-            if (isOpen) {
-                inputField.focus();
-            }
-        });
-
-        closeBtn.addEventListener('click', () => {
-            container.classList.remove('open');
-        });
-
-        // Trigger send on enter key
-        inputField.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                handleUserSend();
-            }
-        });
-
-        sendBtn.addEventListener('click', () => {
-            handleUserSend();
-        });
-
-        function sendWelcomeMessage() {
-            appendMessage("Hi 👋 I'm Santosh's AI Assistant.", "assistant");
-            appendMessage("Ask me about his AI automation workflows, cinematic videos, creative toolkit, or collaboration.", "assistant", [
-                { text: "AI AUTOMATION", type: "action" },
-                { text: "CINEMATIC VIDEOS", type: "action" },
-                { text: "CREATIVE TOOLKIT", type: "action" },
-                { text: "ABOUT SANTOSH", type: "action" },
-                { text: "START A PROJECT", type: "action" }
-            ]);
-        }
-
-        function handleUserSend() {
-            const text = inputField.value.trim();
-            if (!text) return;
-
-            // User bubble
-            appendMessage(text, "user");
-            inputField.value = "";
-
-            // Show typing indicator
-            const typingBubble = showTypingIndicator();
-
-            setTimeout(() => {
-                // Remove typing indicator
-                typingBubble.remove();
-
-                // Compute bot response
-                const response = getAIResponse(text);
-                appendMessage(response.text, "assistant", response.suggestions);
+                addMessage("Thanks for reaching out! I'm a simulated assistant right now, but I'll soon be fully connected to help you with AI content, automation workflows, and exploring Solo Yatri's creative capabilities.", 'bot');
             }, 1000);
         }
+    };
 
-        function appendMessage(text, sender, suggestions = []) {
-            const bubble = document.createElement('div');
-            bubble.className = `chatbot-bubble ${sender}`;
-            
-            // Format line breaks and bold tags
-            let formattedText = text.replace(/\n/g, '<br>');
-            formattedText = formattedText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            
-            bubble.innerHTML = `<p>${formattedText}</p>`;
-
-            // If suggestions are provided, append them below text
-            if (suggestions && suggestions.length > 0) {
-                const suggWrapper = document.createElement('div');
-                suggWrapper.className = 'chatbot-suggestions-wrapper';
-                
-                suggestions.forEach(item => {
-                    const chip = document.createElement('button');
-                    chip.className = 'chatbot-suggestion-btn';
-                    chip.textContent = item.text;
-                    
-                    // Bind specific triggers
-                    chip.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        if (item.type === "scroll" && item.target) {
-                            const targetEl = document.querySelector(item.target);
-                            if (targetEl) {
-                                container.classList.remove('open');
-                                targetEl.scrollIntoView({ behavior: "smooth" });
-                            }
-                        } else if (item.type === "action") {
-                            // Map buttons to text searches in the chat box
-                            inputField.value = item.text;
-                            handleUserSend();
-                        }
-                    });
-                    
-                    suggWrapper.appendChild(chip);
-                });
-                
-                bubble.appendChild(suggWrapper);
-            }
-
-            messagesArea.appendChild(bubble);
-            
-            // Scroll to bottom
-            messagesArea.scrollTop = messagesArea.scrollHeight;
-        }
-
-        function showTypingIndicator() {
-            const bubble = document.createElement('div');
-            bubble.className = 'chatbot-bubble assistant';
-            bubble.innerHTML = `
-                <div class="typing-indicator-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            `;
-            messagesArea.appendChild(bubble);
-            messagesArea.scrollTop = messagesArea.scrollHeight;
-            return bubble;
-        }
-
-        function getAIResponse(input) {
-            const query = input.toLowerCase().trim();
-            
-            // Welcome greets
-            if (containsAny(query, ['hi', 'hello', 'hey', 'start', 'greet', 'welcome'])) {
-                return {
-                    text: "Hello! I am Santosh's AI Assistant. How can I help you explore his automation work and creative cinematic content today?",
-                    suggestions: [
-                        { text: "AI AUTOMATION", type: "action" },
-                        { text: "CINEMATIC VIDEOS", type: "action" }
-                    ]
-                };
-            }
-            // Automation
-            if (containsAny(query, ['automation', 'workflow', 'n8n', 'agent', 'integration', 'webhook', 'api', 'database'])) {
-                return {
-                    text: "Santosh builds intelligent AI automation systems and workflows:\n\n* **AI Workflows**: Connecting tools and tasks to run autonomously.\n* **AI Agents**: Creating systems that search, analyze, and execute tasks.\n* **Content Automation**: Linking video, voice, and image generators into pipelines.\n* **API Integrations**: Unifying models, databases, and business systems.",
-                    suggestions: [
-                        { text: "Explore Automation →", type: "scroll", target: "#automation" },
-                        { text: "Start a Project →", type: "scroll", target: "#contact" }
-                    ]
-                };
-            }
-            // Videos
-            if (containsAny(query, ['video', 'movie', 'film', 'trailer', 'commercial', 'short', 'chronos', 'digital shift', 'kathmandu'])) {
-                return {
-                    text: "Santosh has created several outstanding AI videos: \n\n1. **'The Digital Shift'** - An AI cinematic short exploring human and AI integration.\n2. **'Chronos'** - A widescreen sci-fi trailer featuring synthetic clockwork characters.\n3. **'Echoes of Kathmandu'** - A visual documentary of Nepal's heritage merged into cyberpunk styles.\n4. **'Viral Commercial Reel'** - High-conversion social marketing visuals.",
-                    suggestions: [
-                        { text: "Explore AI videos →", type: "scroll", target: "#work" },
-                        { text: "Contact Santosh →", type: "scroll", target: "#contact" }
-                    ]
-                };
-            }
-            // Characters
-            if (containsAny(query, ['character', 'actor', 'model', 'avatar', 'archiv', 'vesper', 'wanderer', 'aria'])) {
-                return {
-                    text: "Santosh designs recurring digital actors with high physical consistency:\n\n* **The Archivist**: Keeper of memories in quantum storage rings.\n* **Vespera**: Synthetic scout mapping deep outer rim anomalies.\n* **The Wanderer**: Autonomous explorer walking alien sands.\n* **Aria**: Biometric singer mapping waves into light colors.",
-                    suggestions: [
-                        { text: "See AI characters →", type: "scroll", target: "#characters" }
-                    ]
-                };
-            }
-            // Tools
-            if (containsAny(query, ['tool', 'software', 'technology', 'midjourney', 'runway', 'sdxl', 'stable diffusion', 'elevenlabs', 'suno', 'luma', 'kling'])) {
-                return {
-                    text: "Santosh's creative toolkit includes: \n\n* **Video Generation**: Kling, Runway, Luma\n* **Image Creation**: Midjourney, Stable Diffusion, Magnific AI\n* **Audio & Voice**: ElevenLabs, AI Voice tools\n* **Automation**: n8n, APIs, AI Agents, Webhooks\n* **Editing**: CapCut, Premiere Pro, After Effects",
-                    suggestions: [
-                        { text: "See his AI tools →", type: "scroll", target: "#toolkit" }
-                    ]
-                };
-            }
-            // About Santosh
-            if (containsAny(query, ['about', 'santosh', 'who is', 'creator', 'location', 'nepal', 'bardiya'])) {
-                return {
-                    text: "Santosh Kandel is an AI Automation Builder & Cinematic Content Creator based in Bardiya, Nepal. He explores the intersection of intelligent systems and cinematic storytelling — building automation workflows while creating visual stories, characters, and content with AI.",
-                    suggestions: [
-                        { text: "Read biography →", type: "scroll", target: "#about" }
-                    ]
-                };
-            }
-            // Collaboration
-            if (containsAny(query, ['contact', 'hire', 'email', 'phone', 'call', 'collaborat', 'work', 'project'])) {
-                return {
-                    text: "You can collaborate with Santosh directly:\n\n* **Email**: Santoshkandel232@gmail.com\n* **Phones**: +977 9805192390 (Nepal) or +974 51856031 (Qatar)\n\nFeel free to send a message via the contact form on this page!",
-                    suggestions: [
-                        { text: "Contact Santosh →", type: "scroll", target: "#contact" }
-                    ]
-                };
-            }
-            // Visuals
-            if (containsAny(query, ['visual', 'image', 'gallery', 'picture', 'art'])) {
-                return {
-                    text: "Santosh has a dedicated spatial gallery on the page containing concept pieces like 'Neon Pagoda', 'Biometric Network', and 'Anamorphic Sands'. Click any card to explore.",
-                    suggestions: [
-                        { text: "See image gallery →", type: "scroll", target: "#visuals" }
-                    ]
-                };
-            }
-            // Social Feeds
-            if (containsAny(query, ['social', 'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube'])) {
-                return {
-                    text: "You can follow Santosh Kandel across his social channels: \n\n* **YouTube**: Santosh AI Cinema\n* **Facebook**: @santoshkandel\n* **LinkedIn**: Santosh Kandel\n* **Instagram**: @santosh_kandel",
-                    suggestions: [
-                        { text: "See social feeds →", type: "scroll", target: "#social" }
-                    ]
-                };
-            }
-
-            // Fallback
-            return {
-                text: "I don't have that specific information in my database. Feel free to ask about Santosh's AI automation, videos, characters, tools, or how to contact him!",
-                suggestions: [
-                    { text: "ABOUT SANTOSH", type: "action" },
-                    { text: "START A PROJECT", type: "action" }
-                ]
-            };
-        }
-
-        function containsAny(text, keywords) {
-            return keywords.some(kw => text.includes(kw));
-        }
-
-        // Magnetic cursor triggers
-        const chatTargets = document.querySelectorAll('.chatbot-launcher, .chatbot-close-btn, .chatbot-send-btn, .chatbot-suggestion-btn');
-        chatTargets.forEach(target => {
-            target.addEventListener('mouseenter', () => {
-                document.body.classList.add('cursor-hover');
-            });
-            target.addEventListener('mouseleave', () => {
-                document.body.classList.remove('cursor-hover');
-            });
+    if (chatSend && chatInput) {
+        chatSend.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
         });
     }
 
+    // Quick Actions
+    if (quickActions) {
+        quickActions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                addMessage(btn.innerText, 'user');
+                setTimeout(() => {
+                    addMessage('Great choice! I can tell you more about ' + btn.innerText.replace(/[^\w\s]/g, '').trim() + ' or assist you in starting a project once my API is connected.', 'bot');
+                }, 800);
+            });
+        });
+    }
 });
+
+
+// -------------------------
+// 5. 3D AVATAR LOGIC
+// -------------------------
+let avatarScene, avatarCamera, avatarRenderer, avatarModel, avatarMixer;
+let avatarLoaded = false;
+let avatarClock = new THREE.Clock();
+let avatarMouseX = 0;
+let avatarMouseY = 0;
+
+function init3DAvatar() {
+    if (avatarLoaded) return;
+    avatarLoaded = true;
+
+    const container = document.getElementById("chat-3d-avatar-container");
+    if (!container) return;
+
+    // Check WebGL support
+    try {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        if (!ctx) throw new Error("WebGL not supported");
+    } catch (e) {
+        console.warn("WebGL fallback");
+        return;
+    }
+
+    avatarScene = new THREE.Scene();
+
+    const rect = container.getBoundingClientRect();
+    avatarCamera = new THREE.PerspectiveCamera(45, rect.width / rect.height, 0.1, 100);
+    // Position camera closer to face
+    avatarCamera.position.set(0, 0, 1.5);
+
+    avatarRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    avatarRenderer.setSize(rect.width, rect.height);
+    avatarRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    avatarRenderer.outputEncoding = THREE.sRGBEncoding;
+    avatarRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    container.appendChild(avatarRenderer.domElement);
+
+    // Fade out fallback image
+    const fallbackImg = document.getElementById("chat-avatar-fallback");
+    if (fallbackImg) fallbackImg.style.opacity = "0";
+
+    // Lighting (Premium, subtle blue/gold)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    avatarScene.add(ambientLight);
+
+    const blueLight = new THREE.DirectionalLight(0x4da6ff, 1.2);
+    blueLight.position.set(-2, 2, 2);
+    avatarScene.add(blueLight);
+
+    const goldLight = new THREE.DirectionalLight(0xffb74d, 0.8);
+    goldLight.position.set(2, -1, 1);
+    avatarScene.add(goldLight);
+    
+    const fillLight = new THREE.PointLight(0xffffff, 0.3);
+    fillLight.position.set(0, 1.5, 2);
+    avatarScene.add(fillLight);
+
+    const loader = new THREE.GLTFLoader();
+    // Load local asset
+    loader.load("assets/ai_assistant.glb", (gltf) => {
+        avatarModel = gltf.scene;
+        
+        // Adjust Michelle model scale and position so head is in frame
+        avatarModel.scale.set(1.4, 1.4, 1.4);
+        avatarModel.position.set(0, -2.0, 0); 
+        
+        // Enhance materials
+        avatarModel.traverse((child) => {
+            if (child.isMesh) {
+                child.material.roughness = 0.4;
+                child.material.metalness = 0.2;
+                if(child.material.name.includes("Skin") || child.material.name.includes("face") || child.material.name.toLowerCase().includes("skin")) {
+                    child.material.roughness = 0.3;
+                }
+            }
+        });
+
+        avatarScene.add(avatarModel);
+
+        if (gltf.animations && gltf.animations.length > 0) {
+            avatarMixer = new THREE.AnimationMixer(avatarModel);
+            const action = avatarMixer.clipAction(gltf.animations[0]);
+            action.play();
+        }
+
+        animateAvatar();
+    }, undefined, (error) => {
+        console.error("Failed to load 3D avatar:", error);
+        if (fallbackImg) fallbackImg.style.opacity = "1";
+    });
+
+    document.addEventListener("mousemove", (event) => {
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+        avatarMouseX = (event.clientX - windowHalfX) * 0.001;
+        avatarMouseY = (event.clientY - windowHalfY) * 0.001;
+    });
+}
+
+function animateAvatar() {
+    requestAnimationFrame(animateAvatar);
+    const delta = avatarClock.getDelta();
+    const time = avatarClock.getElapsedTime();
+
+    if (avatarMixer) avatarMixer.update(delta);
+
+    if (avatarModel) {
+        // Idle animation
+        const targetRotY = avatarMouseX * 0.5;
+        const targetRotX = avatarMouseY * 0.3;
+        
+        // Very subtle breathing movement (y position)
+        const breatheY = Math.sin(time * 1.0) * 0.01;
+        
+        // Smooth interpolation
+        avatarModel.rotation.y += (targetRotY - avatarModel.rotation.y) * 0.05;
+        avatarModel.rotation.x += (targetRotX - avatarModel.rotation.x) * 0.05;
+        
+        // Subtle head movement offset
+        avatarModel.position.y = -2.0 + breatheY;
+    }
+
+    avatarRenderer.render(avatarScene, avatarCamera);
+}
+
+
+
+
+
+// -------------------------
+// 6. 3D NEPAL FLAG LOGIC
+// -------------------------
+function init3DNepalFlag() {
+    const container = document.getElementById("hero-nepal-flag-container");
+    if (!container) return;
+    
+    try {
+        const canvas = document.createElement("canvas");
+        if (!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))) return;
+    } catch(e) { return; }
+
+    const scene = new THREE.Scene();
+    const rect = container.getBoundingClientRect();
+    const camera = new THREE.PerspectiveCamera(40, rect.width / rect.height, 0.1, 10);
+    camera.position.set(0, 0, 2.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(rect.width, rect.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    
+    // Add subtle shadow capability
+    renderer.shadowMap.enabled = false;
+    container.appendChild(renderer.domElement);
+
+    // Premium cinematic lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+    
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(-2, 3, 4);
+    
+    scene.add(dirLight);
+    
+    const backLight = new THREE.DirectionalLight(0x4da6ff, 0.5);
+    backLight.position.set(2, -1, -2);
+    scene.add(backLight);
+
+    // Plane Geometry for cloth
+    const geometry = new THREE.PlaneGeometry(1.0, 1.22, 40, 40);
+    const pos = geometry.attributes.position;
+    const initialZ = new Float32Array(pos.count);
+    for(let i=0; i<pos.count; i++) initialZ[i] = pos.getZ(i);
+
+    const textureLoader = new THREE.TextureLoader();
+    textureLoader.load("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSI3MjYiIGhlaWdodD0iODg1IiB2aWV3Qm94PSItMTcuNTgyIC00LjY2NCA3MS41NzEgODcuMjQ2Ij4KPHRpdGxlPkZsYWcgb2YgTmVwYWw8L3RpdGxlPgo8IS0tIENvZGluZyBhY2NvcmRpbmcgdG8gdGhlIG9mZmljaWFsIGNvbnN0cnVjdGlvbiBpbiAmcXVvdDtDb25zdGl0dXRpb24gb2YgdGhlIEtpbmdkb20gb2YgTmVwYWwsIEFydGljbGUgNSwgU2NoZWR1bGUgMSZxdW90OywgYWRvcHRlZCBpbiBOb3ZlbWJlciAxOTkwIC0tPgo8dXNlIHhsaW5rOmhyZWY9IiNhIiBzdHJva2U9IiMwMDM4OTMiIHN0cm9rZS13aWR0aD0iNS4xNjUiLz48cGF0aCBpZD0iYSIgZD0iTSAtMTUsMzcuNTczNTkzMTI4OCBoIDYwIEwgLTE1LDAgdiA4MCBoIDYwIEwgLTE1LDIwIHoiIGZpbGw9IiNEQzE0M0MiLz48ZyBmaWxsPSIjZmZmIj48cGF0aCBkPSJNIC0xMS45NTAyNzY5NDMxLDIzLjQ4MzQ5NTcwNTUgQSAxMi44NDAwOTc0MjMzLDEyLjg0MDA5NzQyMzMgMCAwLDAgMTEuOTUwMjc2OTQzMSwyMy40ODM0OTU3MDU1IEEgMTEuOTUwMjc2OTQzMSAxMS45NTAyNzY5NDMxIDAgMCwxIC0xMS45NTAyNzY5NDMxLDIzLjQ4MzQ5NTcwNTUiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI5LjA0NSkgc2NhbGUoNS41NjEwNikiPjxjaXJjbGUgcj0iMSIvPjxnIGlkPSJkIj48ZyBpZD0iYyI+PHBhdGggaWQ9ImIiIGQ9Ik0gMC4xOTUwOTAzMjIwMTYsLTAuOTgwNzg1MjgwNDAzIEwgMCwtMS4zODg3ODQxMDk3NTAgTCAtMC4xOTUwOTAzMjIwMTYsLTAuOTgwNzg1MjgwNDAzIiB0cmFuc2Zvcm09InJvdGF0ZSgxMS4yNSkiLz48dXNlIHhsaW5rOmhyZWY9IiNiIiB0cmFuc2Zvcm09InJvdGF0ZSgyMi41KSIvPjx1c2UgeGxpbms6aHJlZj0iI2IiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPjwvZz48dXNlIHhsaW5rOmhyZWY9IiNjIiB0cmFuc2Zvcm09InJvdGF0ZSg2Ny41KSIvPjwvZz48dXNlIHhsaW5rOmhyZWY9IiNkIiB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIi8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDguMTQzNCAwIDAgOC4xNDM0IDAgNTguNzg3KSI+PGNpcmNsZSByPSIxIi8+PGcgaWQ9ImciPjxnIGlkPSJmIj48cGF0aCBpZD0iZSIgZD0iTSAwLjI1ODgxOTA0NTEwMywwLjk2NTkyNTgyNjI4OSBMIDAsMS41NzY3NDkyODU1MzcgTCAtMC4yNTg4MTkwNDUxMDMsMC45NjU5MjU4MjYyODkiLz48dXNlIHhsaW5rOmhyZWY9IiNlIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PC9nPjx1c2UgeGxpbms6aHJlZj0iI2YiIHRyYW5zZm9ybT0icm90YXRlKDkwKSIvPjwvZz48dXNlIHhsaW5rOmhyZWY9IiNnIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCkiLz48dXNlIHhsaW5rOmhyZWY9IiNnIiB0cmFuc2Zvcm09InJvdGF0ZSg2MCkiLz48L2c+PC9nPgo8L3N2Zz4=", (texture) => {
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        // Prevent color distortion
+        texture.encoding = THREE.sRGBEncoding;
+        
+        const material = new THREE.MeshStandardMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide,
+            roughness: 0.9,
+            metalness: 0.1,
+            alphaTest: 0.05,
+            depthWrite: false,
+            depthTest: false
+        });
+
+        const flag = new THREE.Mesh(geometry, material);
+        
+        
+        // Gentle rotation for 3D depth
+        flag.rotation.y = Math.PI / 8;
+        flag.rotation.z = -0.02;
+        scene.add(flag);
+
+        const clock = new THREE.Clock();
+
+        function animateFlag() {
+            requestAnimationFrame(animateFlag);
+            const time = clock.getElapsedTime();
+
+            // Realistic cloth simulation
+            for(let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                // Anchor left side exactly where the flagpole would be (x = -0.5)
+                const anchorWeight = Math.max(0, (x + 0.5)); 
+                
+                // Natural fabric folds and wind ripples
+                const wave1 = Math.sin(x * 6 - time * 1.5) * 0.06;
+                const wave2 = Math.sin(x * 12 - time * 2.5) * 0.02;
+                const wave3 = Math.cos(pos.getY(i) * 5 - time * 1.0) * 0.02;
+                
+                pos.setZ(i, initialZ[i] + (wave1 + wave2 + wave3) * anchorWeight);
+            }
+            pos.needsUpdate = true;
+            geometry.computeVertexNormals();
+
+            // Very subtle floating
+            flag.position.y = Math.sin(time * 1.5) * 0.02;
+
+            renderer.render(scene, camera);
+        }
+        animateFlag();
+        window.addEventListener('resize', () => {
+            const newRect = container.getBoundingClientRect();
+            camera.aspect = newRect.width / newRect.height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(newRect.width, newRect.height);
+        });
+    });
+}
+document.addEventListener("DOMContentLoaded", init3DNepalFlag);
+
+
+
+
+
+
+
